@@ -43,6 +43,18 @@ describe('search', () => {
     expect(sbc.some((d) => d.module === 'playbooks')).toBe(true);
   });
 
+  it('indexes dossier content: hook, drivers, forensic flags and takeaways', () => {
+    const dossierIds = (q: string) => ids(search(index, q, { module: 'dossiers' }));
+    expect(dossierIds('dealer inventory')).toEqual(['cat']);
+    expect(dossierIds('Cat Financial past dues')).toEqual(['cat']);
+    expect(dossierIds('remaining performance obligation unearned')).toContain('msft');
+    expect(dossierIds('Azure')).toEqual(['msft']);
+    expect(dossierIds('Power & Energy')).toEqual(['cat']);
+    expect(dossierIds('Agents and Infra')).toEqual(['msft']);
+    expect(dossierIds('bull bear simulator').sort()).toEqual(['cat', 'msft']);
+    expect(dossierIds('[V2]').sort()).toEqual(['cat', 'msft']);
+  });
+
   it('restricts results to one module', () => {
     const results = search(index, 'cash', { module: 'resources' });
     expect(results.every((d) => d.module === 'resources')).toBe(true);

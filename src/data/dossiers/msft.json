@@ -1,61 +1,1166 @@
 {
   "ticker": "MSFT",
   "name": "Microsoft Corporation",
-  "status": "placeholder",
-  "plannedFor": "F-102",
+  "status": "live",
+  "asOf": "2026-12-07",
   "archetype": "Cloud and AI compounder in a capital spending cycle",
   "fiscalYearEnd": "June 30",
   "secCik": "0000789019",
   "whyThisCompany": "An asset-light, recurring-revenue software business now spending heavily on AI infrastructure. It is the anchor for learning RPO versus unearned revenue, cloud gross margin versus capital intensity, FCF conversion, GAAP versus non-GAAP and SBC, and capital return choices.",
-  "focusConcepts": ["rpo", "deferred-revenue", "gross-margin", "capex-intensity", "free-cash-flow", "sbc", "buybacks-dividends", "segment-mix"],
-  "sections": [
+  "focusConcepts": [
+    "rpo",
+    "deferred-revenue",
+    "gross-margin",
+    "capex-intensity",
+    "free-cash-flow",
+    "sbc",
+    "buybacks-dividends",
+    "segment-mix"
+  ],
+  "latestFilings": [
     {
-      "id": "msft-hook",
-      "title": "10-K / 10-Q hook",
-      "status": "planned",
-      "expectedEvidence": ["[V]", "[V2]"],
-      "prompts": [
-        "What one sentence from the latest 10-K MD&A best explains the year?",
-        "Which question did analysts press hardest on the latest earnings call?"
+      "form": "10-K",
+      "period": "FY2026 (year ended June 30, 2026)",
+      "accession": "0001193125-26-323660",
+      "filed": "2026-07-29",
+      "source": "msft-10k-fy26"
+    },
+    {
+      "form": "10-Q",
+      "period": "Q1 FY2027 (quarter ended September 30, 2026)",
+      "accession": "0001193125-26-436133",
+      "filed": "2026-10-28",
+      "source": "msft-10q-q1fy27"
+    }
+  ],
+  "hook": {
+    "headline": "Revenue grew 17.8% to $331.8B [V] [Calc] in FY2026, but capital spending rose 79.6% to $115.9B [V] [Calc], so free cash flow fell even as operating income set a record.",
+    "body": "The FY2026 10-K shows a business that is still compounding: operating margin widened to 46.8% [Calc] and diluted EPS rose to $17.95 [V]. The cash statement tells the other half of the story. Additions to property and equipment took 34.9% of revenue [Calc], and the Q1 FY2027 10-Q pushed that to 42.7% [Calc]. The question for the next four quarters is whether contracted cloud demand (commercial RPO of $677B [V]) converts to revenue fast enough to earn a return on that build.",
+    "facts": [
+      {
+        "id": "msft-rev-fy26",
+        "label": "Revenue",
+        "value": 331839,
+        "unit": "usd_m",
+        "period": "FY2026",
+        "tag": "[V]",
+        "source": "msft-10k-fy26"
+      },
+      {
+        "id": "msft-rev-growth-fy26",
+        "label": "Revenue growth",
+        "value": 17.8,
+        "unit": "pct",
+        "period": "FY2026 vs FY2025",
+        "tag": "[Calc]",
+        "source": "msft-10k-fy26",
+        "formula": "331,839 / 281,724 - 1"
+      },
+      {
+        "id": "msft-oi-fy26",
+        "label": "Operating income",
+        "value": 155237,
+        "unit": "usd_m",
+        "period": "FY2026",
+        "tag": "[V]",
+        "source": "msft-10k-fy26"
+      },
+      {
+        "id": "msft-capex-fy26",
+        "label": "Additions to property and equipment",
+        "value": 115948,
+        "unit": "usd_m",
+        "period": "FY2026",
+        "tag": "[V]",
+        "source": "msft-10k-fy26",
+        "note": "Cash capital spending only; finance leases are not included."
+      },
+      {
+        "id": "msft-fcf-fy26",
+        "label": "Free cash flow",
+        "value": 66987,
+        "unit": "usd_m",
+        "period": "FY2026",
+        "tag": "[Calc]",
+        "source": "msft-10k-fy26",
+        "formula": "CFO 182,935 - capex 115,948"
+      },
+      {
+        "id": "msft-fcf-growth-fy26",
+        "label": "Free cash flow change",
+        "value": -6.5,
+        "unit": "pct",
+        "period": "FY2026 vs FY2025",
+        "tag": "[Calc]",
+        "source": "msft-10k-fy26",
+        "formula": "66,987 / 71,611 - 1"
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "id": "msft-driver-cloud",
+      "title": "Azure and Intelligent Cloud set the growth rate",
+      "why": "Intelligent Cloud revenue grew 29.7% [Calc] in FY2026, the fastest of the three reported segments, and Azure growth accelerated from 41% for the year to 48% in Q1 FY2027 [V]. Microsoft Cloud revenue reached $214.4B at a 66% gross margin [V].",
+      "facts": [
+        {
+          "id": "msft-ic-rev",
+          "label": "Intelligent Cloud revenue",
+          "value": 137791,
+          "unit": "usd_m",
+          "period": "FY2026",
+          "tag": "[V]",
+          "source": "msft-ir-fy26q4"
+        },
+        {
+          "id": "msft-ic-growth",
+          "label": "Intelligent Cloud revenue growth",
+          "value": 29.7,
+          "unit": "pct",
+          "period": "FY2026 vs FY2025",
+          "tag": "[Calc]",
+          "source": "msft-ir-fy26q4",
+          "formula": "137,791 / 106,265 - 1"
+        },
+        {
+          "id": "msft-azure-fy26",
+          "label": "Azure and other cloud services revenue growth",
+          "value": 41,
+          "unit": "pct",
+          "period": "FY2026",
+          "tag": "[V]",
+          "source": "msft-ir-fy26q4-metrics"
+        },
+        {
+          "id": "msft-azure-q1",
+          "label": "Azure and other cloud services revenue growth",
+          "value": 48,
+          "unit": "pct",
+          "period": "Q1 FY2027",
+          "tag": "[V]",
+          "source": "msft-ir-fy27q1-metrics"
+        },
+        {
+          "id": "msft-mscloud",
+          "label": "Microsoft Cloud revenue",
+          "value": 214.4,
+          "unit": "usd_b",
+          "period": "FY2026",
+          "tag": "[V]",
+          "source": "msft-ir-fy26q4-metrics"
+        },
+        {
+          "id": "msft-mscloud-gm",
+          "label": "Microsoft Cloud gross margin",
+          "value": 66,
+          "unit": "pct",
+          "period": "FY2026",
+          "tag": "[V]",
+          "source": "msft-ir-fy26q4-metrics"
+        }
       ]
     },
     {
-      "id": "msft-drivers",
-      "title": "20/80 drivers",
-      "status": "planned",
-      "expectedEvidence": ["[V]", "[Calc]"],
-      "prompts": [
-        "Which segments produce most of the operating income, and how is that mix shifting?",
-        "How fast is commercial RPO growing against revenue, and what share is due within twelve months?"
+      "id": "msft-driver-pbp",
+      "title": "Productivity and Business Processes still earns most of the profit",
+      "why": "The Office, LinkedIn and Dynamics segment produced 54.0% of FY2026 operating income [Calc] at a 59.9% segment margin [Calc]. It funds the cloud build while Intelligent Cloud scales.",
+      "facts": [
+        {
+          "id": "msft-pbp-rev",
+          "label": "Productivity and Business Processes revenue",
+          "value": 139996,
+          "unit": "usd_m",
+          "period": "FY2026",
+          "tag": "[V]",
+          "source": "msft-ir-fy26q4"
+        },
+        {
+          "id": "msft-pbp-oi",
+          "label": "Productivity and Business Processes operating income",
+          "value": 83879,
+          "unit": "usd_m",
+          "period": "FY2026",
+          "tag": "[V]",
+          "source": "msft-ir-fy26q4"
+        },
+        {
+          "id": "msft-pbp-share",
+          "label": "Share of operating income",
+          "value": 54.0,
+          "unit": "pct",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-ir-fy26q4",
+          "formula": "83,879 / 155,237"
+        },
+        {
+          "id": "msft-pbp-margin",
+          "label": "Segment operating margin",
+          "value": 59.9,
+          "unit": "pct",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-ir-fy26q4",
+          "formula": "83,879 / 139,996"
+        }
       ]
     },
     {
-      "id": "msft-forensics",
-      "title": "Reality check and forensic flags",
-      "status": "planned",
-      "expectedEvidence": ["[V]", "[Calc]"],
-      "prompts": [
-        "How does capital spending, including finance leases, compare with depreciation and with operating cash flow?",
-        "What is free cash flow after stock-based compensation?"
+      "id": "msft-driver-leverage",
+      "title": "Operating leverage offsets a slipping gross margin",
+      "why": "Gross margin eased from 68.8% to 67.9% [Calc], while operating expenses fell from 23.2% to 21.2% of revenue [Calc]. Operating margin therefore still rose by 1.2 points [Calc].",
+      "facts": [
+        {
+          "id": "msft-gm-fy26",
+          "label": "Gross margin",
+          "value": 67.9,
+          "unit": "pct",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "225,465 / 331,839"
+        },
+        {
+          "id": "msft-gm-fy25",
+          "label": "Gross margin",
+          "value": 68.8,
+          "unit": "pct",
+          "period": "FY2025",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "193,893 / 281,724"
+        },
+        {
+          "id": "msft-opex-fy26",
+          "label": "Operating expenses as % of revenue",
+          "value": 21.2,
+          "unit": "pct",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "(R&D 35,562 + S&M 26,710 + G&A 7,956) / 331,839"
+        },
+        {
+          "id": "msft-opex-fy25",
+          "label": "Operating expenses as % of revenue",
+          "value": 23.2,
+          "unit": "pct",
+          "period": "FY2025",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "(R&D 32,488 + S&M 25,654 + G&A 7,223) / 281,724"
+        },
+        {
+          "id": "msft-om-fy26",
+          "label": "Operating margin",
+          "value": 46.8,
+          "unit": "pct",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "155,237 / 331,839"
+        },
+        {
+          "id": "msft-om-fy25",
+          "label": "Operating margin",
+          "value": 45.6,
+          "unit": "pct",
+          "period": "FY2025",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "128,528 / 281,724"
+        }
       ]
     },
     {
-      "id": "msft-snapshot",
-      "title": "Historical 3-statement snapshot",
-      "status": "planned",
-      "expectedEvidence": ["[V]", "[Calc]"],
-      "prompts": [
-        "Five fiscal years of revenue, operating income, CFO, capital expenditures and diluted shares from SEC XBRL company facts."
+      "id": "msft-driver-recast",
+      "title": "The new segment view: Agents and Infra is the company",
+      "why": "From Q1 FY2027 Microsoft reports two segments. Agents and Infra produced 83.2% of revenue and 88.3% of operating income [Calc], growing 24.5% [Calc]. Devices and Consumer revenue shrank 3.2% [Calc].",
+      "facts": [
+        {
+          "id": "msft-ai-rev",
+          "label": "Agents and Infra revenue",
+          "value": 76795,
+          "unit": "usd_m",
+          "period": "Q1 FY2027",
+          "tag": "[V]",
+          "source": "msft-ir-fy27q1"
+        },
+        {
+          "id": "msft-ai-growth",
+          "label": "Agents and Infra revenue growth",
+          "value": 24.5,
+          "unit": "pct",
+          "period": "Q1 FY2027 vs Q1 FY2026 (recast)",
+          "tag": "[Calc]",
+          "source": "msft-ir-fy27q1",
+          "formula": "76,795 / 61,672 - 1"
+        },
+        {
+          "id": "msft-ai-oi-share",
+          "label": "Agents and Infra share of operating income",
+          "value": 88.3,
+          "unit": "pct",
+          "period": "Q1 FY2027",
+          "tag": "[Calc]",
+          "source": "msft-ir-fy27q1",
+          "formula": "40,558 / 45,915"
+        },
+        {
+          "id": "msft-dc-rev",
+          "label": "Devices and Consumer revenue",
+          "value": 15484,
+          "unit": "usd_m",
+          "period": "Q1 FY2027",
+          "tag": "[V]",
+          "source": "msft-ir-fy27q1"
+        }
+      ]
+    }
+  ],
+  "forensics": [
+    {
+      "id": "msft-flag-rpo",
+      "title": "RPO versus unearned revenue: most of the backlog is not yet billed",
+      "severity": "watch",
+      "finding": "Total RPO of $684.0B [V] is 9.0x the $75.7B [Calc] of unearned revenue on the balance sheet, and 2.06x FY2026 revenue [Calc]. RPO nearly doubled in a year while commercial bookings fell 12% in Q1 FY2027 [V]. A secondary report of the earnings call puts the share recognized within twelve months near 30% and RPO growth near 25% excluding OpenAI [V2]: verify both in the 10-K revenue footnote before relying on them.",
+      "facts": [
+        {
+          "id": "msft-rpo-fy26",
+          "label": "Remaining performance obligation, total",
+          "value": 684000,
+          "unit": "usd_m",
+          "period": "June 30, 2026",
+          "tag": "[V]",
+          "source": "msft-xbrl"
+        },
+        {
+          "id": "msft-rpo-fy25",
+          "label": "Remaining performance obligation, total",
+          "value": 375000,
+          "unit": "usd_m",
+          "period": "June 30, 2025",
+          "tag": "[V]",
+          "source": "msft-xbrl"
+        },
+        {
+          "id": "msft-rpo-sep26",
+          "label": "Remaining performance obligation, total",
+          "value": 683000,
+          "unit": "usd_m",
+          "period": "September 30, 2026",
+          "tag": "[V]",
+          "source": "msft-xbrl"
+        },
+        {
+          "id": "msft-unearned-fy26",
+          "label": "Unearned revenue, current plus long-term",
+          "value": 75712,
+          "unit": "usd_m",
+          "period": "June 30, 2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "72,965 + 2,747"
+        },
+        {
+          "id": "msft-rpo-to-unearned",
+          "label": "RPO / unearned revenue",
+          "value": 9.0,
+          "unit": "ratio",
+          "period": "June 30, 2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "684,000 / 75,712"
+        },
+        {
+          "id": "msft-crpo-q1",
+          "label": "Commercial RPO",
+          "value": 677,
+          "unit": "usd_b",
+          "period": "Q1 FY2027",
+          "tag": "[V]",
+          "source": "msft-ir-fy27q1-metrics",
+          "note": "Up 73% year over year per the company."
+        },
+        {
+          "id": "msft-bookings-q1",
+          "label": "Commercial bookings growth",
+          "value": -12,
+          "unit": "pct",
+          "period": "Q1 FY2027",
+          "tag": "[V]",
+          "source": "msft-ir-fy27q1-metrics"
+        },
+        {
+          "id": "msft-rpo-12m",
+          "label": "Share of RPO recognized within 12 months",
+          "value": 30,
+          "unit": "pct",
+          "period": "Q4 FY2026 call",
+          "tag": "[V2]",
+          "source": "fool-msft-rpo",
+          "note": "Approximate, as reported secondhand."
+        }
       ]
     },
     {
-      "id": "msft-simulator",
-      "title": "Bull / base / bear forecast driver simulator",
-      "status": "planned",
-      "expectedEvidence": ["[Est]", "[Calc]"],
-      "prompts": [
-        "Which two or three drivers separate the bull and bear cases, and what assumption sits behind each?"
+      "id": "msft-flag-capex",
+      "title": "AI capital spending is outrunning cash conversion",
+      "severity": "flag",
+      "finding": "Free cash flow fell to 50.1% of net income from 70.3% [Calc]. Capex ran at 3.01x depreciation, amortization and other [Calc], and net property and equipment grew 52.7% in a year [Calc]. The cash capex line excludes finance leases, so total infrastructure commitment is larger than shown here.",
+      "facts": [
+        {
+          "id": "msft-capex-rev-fy26",
+          "label": "Capex as % of revenue",
+          "value": 34.9,
+          "unit": "pct",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "115,948 / 331,839"
+        },
+        {
+          "id": "msft-capex-rev-q1",
+          "label": "Capex as % of revenue",
+          "value": 42.7,
+          "unit": "pct",
+          "period": "Q1 FY2027",
+          "tag": "[Calc]",
+          "source": "msft-10q-q1fy27",
+          "formula": "39,367 / 92,279"
+        },
+        {
+          "id": "msft-fcf-ni-fy26",
+          "label": "Free cash flow / net income",
+          "value": 50.1,
+          "unit": "pct",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "66,987 / 133,749"
+        },
+        {
+          "id": "msft-fcf-ni-fy25",
+          "label": "Free cash flow / net income",
+          "value": 70.3,
+          "unit": "pct",
+          "period": "FY2025",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "71,611 / 101,832"
+        },
+        {
+          "id": "msft-capex-da",
+          "label": "Capex / depreciation, amortization and other",
+          "value": 3.01,
+          "unit": "ratio",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "115,948 / 38,534"
+        },
+        {
+          "id": "msft-ppe-growth",
+          "label": "Net property and equipment growth",
+          "value": 52.7,
+          "unit": "pct",
+          "period": "June 30, 2026 vs June 30, 2025",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "313,076 / 204,966 - 1"
+        },
+        {
+          "id": "msft-fcf-q1",
+          "label": "Free cash flow",
+          "value": 18633,
+          "unit": "usd_m",
+          "period": "Q1 FY2027",
+          "tag": "[Calc]",
+          "source": "msft-10q-q1fy27",
+          "formula": "CFO 58,000 - capex 39,367"
+        }
       ]
+    },
+    {
+      "id": "msft-flag-quality",
+      "title": "Earnings quality: other income, OpenAI and stock-based pay",
+      "severity": "watch",
+      "finding": "Other income swung from a $4.9B loss to a $10.7B gain [V], and the company's own non-GAAP view removes a $5.0B net benefit tied to OpenAI from FY2026 net income [V]. Stock-based compensation was 3.7% of revenue [Calc]; free cash flow after it was $54.6B [Calc].",
+      "facts": [
+        {
+          "id": "msft-other-income-fy26",
+          "label": "Other income (expense), net",
+          "value": 10697,
+          "unit": "usd_m",
+          "period": "FY2026",
+          "tag": "[V]",
+          "source": "msft-ir-fy26q4"
+        },
+        {
+          "id": "msft-other-income-fy25",
+          "label": "Other income (expense), net",
+          "value": -4901,
+          "unit": "usd_m",
+          "period": "FY2025",
+          "tag": "[V]",
+          "source": "msft-ir-fy26q4"
+        },
+        {
+          "id": "msft-openai-adj",
+          "label": "OpenAI adjustment to non-GAAP net income",
+          "value": -4963,
+          "unit": "usd_m",
+          "period": "FY2026",
+          "tag": "[V]",
+          "source": "msft-ir-fy26q4"
+        },
+        {
+          "id": "msft-nongaap-ni",
+          "label": "Non-GAAP net income",
+          "value": 128786,
+          "unit": "usd_m",
+          "period": "FY2026",
+          "tag": "[V]",
+          "source": "msft-ir-fy26q4"
+        },
+        {
+          "id": "msft-sbc-rev",
+          "label": "Stock-based compensation as % of revenue",
+          "value": 3.7,
+          "unit": "pct",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "12,405 / 331,839"
+        },
+        {
+          "id": "msft-fcf-after-sbc",
+          "label": "Free cash flow after stock-based compensation",
+          "value": 54582,
+          "unit": "usd_m",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "66,987 - 12,405"
+        }
+      ]
+    },
+    {
+      "id": "msft-flag-return",
+      "title": "Capital return now takes most of free cash flow",
+      "severity": "watch",
+      "finding": "Buybacks and dividends paid totaled $48.7B [Calc], 72.7% of FY2026 free cash flow [Calc], against 59.4% a year earlier [Calc]. The cash flow statement shows $22.3B of repurchases [V] while the MD&A cites $16.7B [V]; the gap is not yet reconciled here.",
+      "facts": [
+        {
+          "id": "msft-buybacks",
+          "label": "Common stock repurchased (cash flow)",
+          "value": 22271,
+          "unit": "usd_m",
+          "period": "FY2026",
+          "tag": "[V]",
+          "source": "msft-10k-fy26"
+        },
+        {
+          "id": "msft-dividends",
+          "label": "Common stock cash dividends paid",
+          "value": 26445,
+          "unit": "usd_m",
+          "period": "FY2026",
+          "tag": "[V]",
+          "source": "msft-10k-fy26"
+        },
+        {
+          "id": "msft-return-fcf",
+          "label": "Buybacks plus dividends / free cash flow",
+          "value": 72.7,
+          "unit": "pct",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "(22,271 + 26,445) / 66,987"
+        },
+        {
+          "id": "msft-buybacks-mdna",
+          "label": "Share repurchases cited in MD&A",
+          "value": 16.7,
+          "unit": "usd_b",
+          "period": "FY2026",
+          "tag": "[V]",
+          "source": "msft-ar26"
+        },
+        {
+          "id": "msft-div-growth",
+          "label": "Dividends paid growth",
+          "value": 9.8,
+          "unit": "pct",
+          "period": "FY2026 vs FY2025",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "26,445 / 24,082 - 1"
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "annual": {
+      "title": "Fiscal years ended June 30 (USD millions unless noted)",
+      "periods": [
+        "FY2022",
+        "FY2023",
+        "FY2024",
+        "FY2025",
+        "FY2026"
+      ],
+      "rows": [
+        {
+          "metric": "Revenue",
+          "unit": "usd_m",
+          "values": [
+            198270,
+            211915,
+            245122,
+            281724,
+            331839
+          ],
+          "tag": "[V]",
+          "source": "msft-xbrl",
+          "edgarMetric": "revenue"
+        },
+        {
+          "metric": "Gross profit",
+          "unit": "usd_m",
+          "values": [
+            135620,
+            146052,
+            171008,
+            193893,
+            225465
+          ],
+          "tag": "[V]",
+          "source": "msft-xbrl",
+          "edgarMetric": "grossProfit"
+        },
+        {
+          "metric": "Research and development",
+          "unit": "usd_m",
+          "values": [
+            24512,
+            27195,
+            29510,
+            32488,
+            35562
+          ],
+          "tag": "[V]",
+          "source": "msft-xbrl",
+          "edgarMetric": "researchAndDevelopment"
+        },
+        {
+          "metric": "Operating income",
+          "unit": "usd_m",
+          "values": [
+            83383,
+            88523,
+            109433,
+            128528,
+            155237
+          ],
+          "tag": "[V]",
+          "source": "msft-xbrl",
+          "edgarMetric": "operatingIncome"
+        },
+        {
+          "metric": "Net income",
+          "unit": "usd_m",
+          "values": [
+            72738,
+            72361,
+            88136,
+            101832,
+            133749
+          ],
+          "tag": "[V]",
+          "source": "msft-xbrl",
+          "edgarMetric": "netIncome"
+        },
+        {
+          "metric": "Diluted EPS (USD)",
+          "unit": "usd_per_share",
+          "values": [
+            9.65,
+            9.68,
+            11.8,
+            13.64,
+            17.95
+          ],
+          "tag": "[V]",
+          "source": "msft-xbrl",
+          "edgarMetric": "epsDiluted"
+        },
+        {
+          "metric": "Diluted shares (millions)",
+          "unit": "shares_m",
+          "values": [
+            7540,
+            7472,
+            7469,
+            7465,
+            7453
+          ],
+          "tag": "[V]",
+          "source": "msft-xbrl",
+          "edgarMetric": "dilutedShares"
+        },
+        {
+          "metric": "Cash from operations",
+          "unit": "usd_m",
+          "values": [
+            89035,
+            87582,
+            118548,
+            136162,
+            182935
+          ],
+          "tag": "[V]",
+          "source": "msft-xbrl",
+          "edgarMetric": "operatingCashFlow"
+        },
+        {
+          "metric": "Additions to property and equipment",
+          "unit": "usd_m",
+          "values": [
+            23886,
+            28107,
+            44477,
+            64551,
+            115948
+          ],
+          "tag": "[V]",
+          "source": "msft-xbrl",
+          "edgarMetric": "capex"
+        },
+        {
+          "metric": "Free cash flow",
+          "unit": "usd_m",
+          "values": [
+            65149,
+            59475,
+            74071,
+            71611,
+            66987
+          ],
+          "tag": "[Calc]",
+          "source": "msft-xbrl",
+          "formula": "Cash from operations - additions to property and equipment"
+        },
+        {
+          "metric": "Stock-based compensation",
+          "unit": "usd_m",
+          "values": [
+            7502,
+            9611,
+            10734,
+            11974,
+            12405
+          ],
+          "tag": "[V]",
+          "source": "msft-xbrl",
+          "edgarMetric": "stockBasedComp"
+        },
+        {
+          "metric": "Common stock repurchased",
+          "unit": "usd_m",
+          "values": [
+            32696,
+            22245,
+            17254,
+            18420,
+            22271
+          ],
+          "tag": "[V]",
+          "source": "msft-xbrl",
+          "edgarMetric": "buybacks"
+        },
+        {
+          "metric": "Dividends paid",
+          "unit": "usd_m",
+          "values": [
+            18135,
+            19800,
+            21771,
+            24082,
+            26445
+          ],
+          "tag": "[V]",
+          "source": "msft-xbrl",
+          "edgarMetric": "dividendsPaid"
+        },
+        {
+          "metric": "Operating margin (%)",
+          "unit": "pct",
+          "values": [
+            42.1,
+            41.8,
+            44.6,
+            45.6,
+            46.8
+          ],
+          "tag": "[Calc]",
+          "source": "msft-xbrl",
+          "formula": "Operating income / revenue"
+        },
+        {
+          "metric": "Capex as % of revenue",
+          "unit": "pct",
+          "values": [
+            12.0,
+            13.3,
+            18.1,
+            22.9,
+            34.9
+          ],
+          "tag": "[Calc]",
+          "source": "msft-xbrl",
+          "formula": "Additions to property and equipment / revenue"
+        }
+      ]
+    },
+    "quarter": {
+      "title": "Latest 10-Q: first fiscal quarter (USD millions unless noted)",
+      "periods": [
+        "Q1 FY2026",
+        "Q1 FY2027"
+      ],
+      "rows": [
+        {
+          "metric": "Revenue",
+          "unit": "usd_m",
+          "values": [
+            77673,
+            92279
+          ],
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "metric": "Gross profit",
+          "unit": "usd_m",
+          "values": [
+            53630,
+            62559
+          ],
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "metric": "Operating income",
+          "unit": "usd_m",
+          "values": [
+            37961,
+            45915
+          ],
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "metric": "Net income",
+          "unit": "usd_m",
+          "values": [
+            27747,
+            36629
+          ],
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "metric": "Diluted EPS (USD)",
+          "unit": "usd_per_share",
+          "values": [
+            3.72,
+            4.92
+          ],
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "metric": "Cash from operations",
+          "unit": "usd_m",
+          "values": [
+            45057,
+            58000
+          ],
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "metric": "Additions to property and equipment",
+          "unit": "usd_m",
+          "values": [
+            19394,
+            39367
+          ],
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "metric": "Free cash flow",
+          "unit": "usd_m",
+          "values": [
+            25663,
+            18633
+          ],
+          "tag": "[Calc]",
+          "source": "msft-10q-q1fy27",
+          "formula": "Cash from operations - additions to property and equipment"
+        },
+        {
+          "metric": "Gross margin (%)",
+          "unit": "pct",
+          "values": [
+            69.0,
+            67.8
+          ],
+          "tag": "[Calc]",
+          "source": "msft-10q-q1fy27",
+          "formula": "Gross profit / revenue"
+        },
+        {
+          "metric": "Operating margin (%)",
+          "unit": "pct",
+          "values": [
+            48.9,
+            49.8
+          ],
+          "tag": "[Calc]",
+          "source": "msft-10q-q1fy27",
+          "formula": "Operating income / revenue"
+        }
+      ]
+    },
+    "balance": {
+      "title": "Balance sheet and backlog (USD millions)",
+      "periods": [
+        "June 30, 2025",
+        "June 30, 2026",
+        "Sept 30, 2026"
+      ],
+      "rows": [
+        {
+          "metric": "Cash, equivalents and short-term investments",
+          "unit": "usd_m",
+          "values": [
+            94565,
+            76843,
+            64509
+          ],
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "metric": "Accounts receivable, net",
+          "unit": "usd_m",
+          "values": [
+            69905,
+            80876,
+            62084
+          ],
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "metric": "Property and equipment, net",
+          "unit": "usd_m",
+          "values": [
+            204966,
+            313076,
+            346844
+          ],
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "metric": "Total assets",
+          "unit": "usd_m",
+          "values": [
+            619003,
+            758376,
+            779403
+          ],
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "metric": "Total liabilities",
+          "unit": "usd_m",
+          "values": [
+            275524,
+            315989,
+            308894
+          ],
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "metric": "Stockholders' equity",
+          "unit": "usd_m",
+          "values": [
+            343479,
+            442387,
+            470509
+          ],
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "metric": "Long-term debt, including current portion",
+          "unit": "usd_m",
+          "values": [
+            43151,
+            40294,
+            35481
+          ],
+          "tag": "[Calc]",
+          "source": "msft-10q-q1fy27",
+          "formula": "Current portion of long-term debt + long-term debt"
+        },
+        {
+          "metric": "Unearned revenue, current",
+          "unit": "usd_m",
+          "values": [
+            64555,
+            72965,
+            66866
+          ],
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "metric": "Remaining performance obligation, total",
+          "unit": "usd_m",
+          "values": [
+            375000,
+            684000,
+            683000
+          ],
+          "tag": "[V]",
+          "source": "msft-xbrl"
+        }
+      ]
+    },
+    "note": "Annual rows that name an EDGAR metric are re-checked against SEC company facts by scripts/fetch_edgar.py --verify-dossier. The 10-Q and balance sheet columns come from the 10-Q and 10-K statements."
+  },
+  "takeaways": {
+    "investor": [
+      "The valuation case now rests on conversion: free cash flow was 20.2% of revenue in FY2026 against 25.4% in FY2025 [Calc]. Track capex as a share of revenue each quarter; Q1 FY2027 was 42.7% [Calc].",
+      "Read RPO with its denominator. Total RPO of $684.0B [V] is mostly unbilled, so the twelve-month share and the customer concentration matter more than the headline growth.",
+      "Separate operating results from other income: the FY2026 swing in other income and the OpenAI adjustment [V] flatter GAAP EPS growth relative to operating income growth."
+    ],
+    "executive": [
+      "The lever is capital allocation, not margin: operating margin is already 46.8% [Calc]. Every point of revenue spent on capex moves free cash flow by about $3.3B at FY2026 scale [Calc].",
+      "A board deck would pair RPO growth with the evidence that capacity is being filled: Azure growth of 48% in Q1 FY2027 [V] is the proof point the build needs.",
+      "The segment recast concentrates the story in Agents and Infra; expect investor questions to move from segment mix to returns on infrastructure."
+    ]
+  },
+  "simulator": {
+    "baseYear": "FY2026",
+    "projectedYear": "FY2027",
+    "baseline": {
+      "revenue": 331839,
+      "grossProfit": 225465,
+      "opex": 70228,
+      "operatingIncome": 155237,
+      "operatingCashFlow": 182935,
+      "depreciation": 38534,
+      "capex": 115948
+    },
+    "baselineTag": "[V]",
+    "baselineSource": "msft-10k-fy26",
+    "baselineNotes": "Operating expenses are R&D, sales and marketing, and general and administrative. Depreciation is the cash flow line 'depreciation, amortization, and other'.",
+    "scenarios": {
+      "bull": {
+        "revenueGrowthPct": 21,
+        "grossMarginPct": 68,
+        "opexPct": 18.5,
+        "capexPct": 38,
+        "rationale": "[Est] Azure stays near its Q1 FY2027 pace and capex intensity eases as capacity comes online. Q1 FY2027 actuals: revenue growth 18.8%, gross margin 67.8% [Calc]."
+      },
+      "base": {
+        "revenueGrowthPct": 17,
+        "grossMarginPct": 67,
+        "opexPct": 19.5,
+        "capexPct": 42,
+        "rationale": "[Est] Growth slows modestly from Q1 FY2027 and capex holds near the Q1 FY2027 level of 42.7% of revenue [Calc]."
+      },
+      "bear": {
+        "revenueGrowthPct": 11,
+        "grossMarginPct": 65.5,
+        "opexPct": 21,
+        "capexPct": 45,
+        "rationale": "[Est] Cloud growth decelerates while committed infrastructure spending keeps rising, so depreciation pressures gross margin."
+      }
+    },
+    "note": "[Est] Scenario drivers are illustrative assumptions, not guidance or consensus. No consensus estimates were sourced, so sensitivity is measured against FY2026 actuals and the base case."
+  },
+  "openQuestions": [
+    "Capital spending including finance leases was not pulled; total infrastructure commitment is understated by the cash capex line.",
+    "The share of RPO due within twelve months and RPO growth excluding OpenAI come from a secondary report of the call [V2]; confirm in the 10-K revenue footnote.",
+    "Repurchases in the cash flow statement differ from the MD&A figure; the reconciling item (likely shares withheld for taxes) is not verified."
+  ],
+  "sources": [
+    {
+      "id": "msft-10k-fy26",
+      "label": "Microsoft Form 10-K, fiscal year ended June 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+      "tag": "[V]",
+      "accession": "0001193125-26-323660"
+    },
+    {
+      "id": "msft-10q-q1fy27",
+      "label": "Microsoft Form 10-Q, quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/",
+      "tag": "[V]",
+      "accession": "0001193125-26-436133"
+    },
+    {
+      "id": "msft-xbrl",
+      "label": "SEC XBRL company facts for CIK 0000789019",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+      "tag": "[V]"
+    },
+    {
+      "id": "msft-ir-fy26q4",
+      "label": "Microsoft investor relations: FY2026 Q4 press release",
+      "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast",
+      "tag": "[V]"
+    },
+    {
+      "id": "msft-ir-fy26q4-metrics",
+      "label": "Microsoft investor relations: FY2026 Q4 performance metrics",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q4/metrics",
+      "tag": "[V]"
+    },
+    {
+      "id": "msft-ir-fy27q1",
+      "label": "Microsoft investor relations: FY2027 Q1 press release",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast",
+      "tag": "[V]"
+    },
+    {
+      "id": "msft-ir-fy27q1-metrics",
+      "label": "Microsoft investor relations: FY2027 Q1 performance metrics",
+      "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/metrics",
+      "tag": "[V]"
+    },
+    {
+      "id": "msft-ar26",
+      "label": "Microsoft 2026 Annual Report",
+      "url": "https://www.microsoft.com/investor/reports/ar26/",
+      "tag": "[V]"
+    },
+    {
+      "id": "fool-msft-rpo",
+      "label": "The Motley Fool on Microsoft's FY2026 Q4 call (secondary)",
+      "url": "https://fool.com/investing/2026/07/31/microsoft-has-678-billion-of-revenue-already-under",
+      "tag": "[V2]"
     }
   ]
 }

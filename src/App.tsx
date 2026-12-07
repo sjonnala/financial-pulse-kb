@@ -23,7 +23,7 @@ const STATUS_OPTIONS: ResourceStatus[] = ['Queued', 'In Progress', 'Distilled'];
 const MODULE_BLURBS: Record<ModuleKey, string> = {
   playbooks: 'Reading orders and checklists for 10-K and 10-Q work.',
   concepts: 'Each metric read twice: as an investor signal and as an executive lever.',
-  dossiers: 'Evidence-tagged company teardowns. MSFT and CAT are scaffolded for F-102.',
+  dossiers: 'Evidence-tagged 10-K and 10-Q teardowns with a Bull/Base/Bear driver simulator.',
   resources: 'Curated sources, tagged by domain and learning status. Append-only.',
 };
 
@@ -218,8 +218,8 @@ export default function App() {
 
       <footer className="footer">
         <p>
-          Educational notes, not investment advice. Dossier figures are placeholders until F-102 pulls them from SEC
-          filings.
+          Educational notes, not investment advice. Dossier figures carry evidence tags; scenario drivers are
+          illustrative assumptions.
         </p>
         <p>
           <a href="https://github.com/sjonnala/financial-pulse-kb" target="_blank" rel="noopener noreferrer">

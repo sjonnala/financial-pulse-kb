@@ -1,4 +1,4 @@
-import type { Concept, Dossier, ModuleKey, Playbook, Resource, SearchDoc } from '../types';
+import type { Concept, Dossier, Fact, ModuleKey, Playbook, Resource, SearchDoc } from '../types';
 
 export const MODULE_LABELS: Record<ModuleKey, string> = {
   playbooks: 'Playbooks',
@@ -61,12 +61,13 @@ export function conceptDoc(c: Concept): SearchDoc {
 }
 
 export function dossierDoc(d: Dossier): SearchDoc {
+  const facts = (fs: Fact[]) => fs.map((f) => `${f.label} ${f.period} ${f.tag}`);
   return {
     id: d.ticker.toLowerCase(),
     module: 'dossiers',
     title: `${d.ticker}: ${d.name}`,
     subtitle: d.archetype,
-    tags: [d.ticker, d.status, d.plannedFor],
+    tags: [d.ticker, d.status],
     facets: { status: [d.status] },
     titleText: norm(`${d.ticker} ${d.name}`),
     bodyText: join([
@@ -74,7 +75,18 @@ export function dossierDoc(d: Dossier): SearchDoc {
       d.whyThisCompany,
       d.fiscalYearEnd,
       d.focusConcepts,
-      ...d.sections.map((s) => [s.title, ...s.prompts, ...s.expectedEvidence].join(' ')),
+      d.latestFilings.map((f) => `${f.form} ${f.period}`),
+      d.hook.headline,
+      d.hook.body,
+      facts(d.hook.facts),
+      ...d.drivers.map((x) => [x.title, x.why, ...facts(x.facts)].join(' ')),
+      ...d.forensics.map((x) => [x.title, x.finding, ...facts(x.facts)].join(' ')),
+      [d.snapshot.annual, d.snapshot.quarter, d.snapshot.balance].flatMap((t) => t.rows.map((r) => r.metric)),
+      d.takeaways.investor,
+      d.takeaways.executive,
+      d.openQuestions,
+      d.sources.map((s) => s.label),
+      'forecast driver simulator bull base bear scenario sensitivity',
     ]),
   };
 }
