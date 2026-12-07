@@ -407,7 +407,7 @@
       "id": "msft-flag-capex",
       "title": "AI capital spending is outrunning cash conversion",
       "severity": "flag",
-      "finding": "Free cash flow fell to 50.1% of net income from 70.3% [Calc]. Capex ran at 3.01x depreciation, amortization and other [Calc], and net property and equipment grew 52.7% in a year [Calc]. The cash capex line excludes finance leases, so total infrastructure commitment is larger than shown here.",
+      "finding": "Free cash flow fell to 50.1% of net income from 70.3% [Calc]. Capex ran at 3.01x depreciation, amortization and other [Calc], and net property and equipment grew 52.7% in a year [Calc]. Adding the right-of-use assets obtained under finance leases ($24.6B, lease note [V]) to cash capex gives $140.6B of FY2026 infrastructure spending [Calc], 42.4% of revenue [Calc] and 3.65x depreciation [Calc]. In Q1 FY2027 the same sum is $44.6B, 48.3% of revenue [Calc]; Microsoft's own figure including finance leases was reported at $45.2B [V2], so the company's definition runs about $0.6B higher than the 10-Q lease line [Calc].",
       "facts": [
         {
           "id": "msft-capex-rev-fy26",
@@ -417,7 +417,8 @@
           "period": "FY2026",
           "tag": "[Calc]",
           "source": "msft-10k-fy26",
-          "formula": "115,948 / 331,839"
+          "formula": "115,948 / 331,839",
+          "note": "Cash capex only. Including finance leases: 42.4%."
         },
         {
           "id": "msft-capex-rev-q1",
@@ -478,6 +479,127 @@
           "tag": "[Calc]",
           "source": "msft-10q-q1fy27",
           "formula": "CFO 58,000 - capex 39,367"
+        },
+        {
+          "id": "msft-fl-rou-fy26",
+          "label": "Right-of-use assets obtained for finance leases",
+          "value": 24608,
+          "unit": "usd_m",
+          "period": "FY2026",
+          "tag": "[V]",
+          "source": "msft-10k-fy26",
+          "note": "Supplemental cash flow information related to leases (lease note). FY2025: 20,511; FY2024: 11,633."
+        },
+        {
+          "id": "msft-capex-fl-fy26",
+          "label": "Capex including finance leases",
+          "value": 140556,
+          "unit": "usd_m",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "Additions to property and equipment 115,948 + finance-lease right-of-use assets obtained 24,608"
+        },
+        {
+          "id": "msft-capex-fl-rev-fy26",
+          "label": "Capex including finance leases, % of revenue",
+          "value": 42.4,
+          "unit": "pct",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "140,556 / 331,839"
+        },
+        {
+          "id": "msft-capex-fl-growth",
+          "label": "Capex including finance leases, growth",
+          "value": 65.2,
+          "unit": "pct",
+          "period": "FY2026 vs FY2025",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "140,556 / (64,551 + 20,511) - 1"
+        },
+        {
+          "id": "msft-capex-fl-da",
+          "label": "Capex including finance leases / depreciation, amortization and other",
+          "value": 3.65,
+          "unit": "ratio",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "140,556 / 38,534"
+        },
+        {
+          "id": "msft-fl-rou-q1",
+          "label": "Right-of-use assets obtained for finance leases",
+          "value": 5192,
+          "unit": "usd_m",
+          "period": "Q1 FY2027",
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27",
+          "note": "Q1 FY2026: 9,147."
+        },
+        {
+          "id": "msft-capex-fl-q1",
+          "label": "Capex including finance leases",
+          "value": 44559,
+          "unit": "usd_m",
+          "period": "Q1 FY2027",
+          "tag": "[Calc]",
+          "source": "msft-10q-q1fy27",
+          "formula": "Additions to property and equipment 39,367 + finance-lease right-of-use assets obtained 5,192"
+        },
+        {
+          "id": "msft-capex-fl-rev-q1",
+          "label": "Capex including finance leases, % of revenue",
+          "value": 48.3,
+          "unit": "pct",
+          "period": "Q1 FY2027",
+          "tag": "[Calc]",
+          "source": "msft-10q-q1fy27",
+          "formula": "44,559 / 92,279"
+        },
+        {
+          "id": "msft-capex-fl-q1-company",
+          "label": "Capex including finance leases, as Microsoft reported it",
+          "value": 45.2,
+          "unit": "usd_b",
+          "period": "Q1 FY2027",
+          "tag": "[V2]",
+          "source": "zacks-msft-q1fy27",
+          "note": "Quoted from Microsoft's results by Zacks; not in the 10-Q."
+        },
+        {
+          "id": "msft-capex-fl-q1-gap",
+          "label": "Company figure less 10-Q-derived figure",
+          "value": 0.6,
+          "unit": "usd_b",
+          "period": "Q1 FY2027",
+          "tag": "[Calc]",
+          "source": "zacks-msft-q1fy27",
+          "formula": "45.2 - 44.559",
+          "note": "The filing does not define the company's metric, so this gap is not reconciled."
+        },
+        {
+          "id": "msft-fl-q4-call",
+          "label": "Finance leases cited on the call",
+          "value": 5.6,
+          "unit": "usd_b",
+          "period": "Q4 FY2026",
+          "tag": "[V2]",
+          "source": "fool-msft-q4fy26-call",
+          "note": "CFO: capex $41B including finance leases, cash paid for PP&E $35.8B."
+        },
+        {
+          "id": "msft-fl-q4-filing",
+          "label": "Finance-lease right-of-use assets obtained, filings-derived",
+          "value": 5122,
+          "unit": "usd_m",
+          "period": "Q4 FY2026",
+          "tag": "[Calc]",
+          "source": "msft-xbrl",
+          "formula": "FY2026 24,608 - nine months to March 31, 2026 19,486"
         }
       ]
     },
@@ -549,7 +671,7 @@
       "id": "msft-flag-return",
       "title": "Capital return now takes most of free cash flow",
       "severity": "watch",
-      "finding": "Buybacks and dividends paid totaled $48.7B [Calc], 72.7% of FY2026 free cash flow [Calc], against 59.4% a year earlier [Calc]. The cash flow statement shows $22.3B of repurchases [V] while the MD&A cites $16.7B [V]; the gap is not yet reconciled here.",
+      "finding": "Buybacks and dividends paid totaled $48.7B [Calc], 72.7% of FY2026 free cash flow [Calc], against 59.4% a year earlier [Calc]. The $22.3B cash flow repurchase line [V] reconciles to the $16.7B repurchased under the buyback program [V] plus $5.6B of shares repurchased to settle employee tax withholding on vesting stock awards, which the equity note excludes from its table [V]: the difference is $5.55B [Calc]. Q1 FY2027 follows the same pattern: $4.4B in the cash flow statement [V] is $2.9B under the program plus $1.5B of tax withholding [V]. So roughly a quarter of the cash spent on repurchases offsets stock-based compensation vesting rather than shrinking the share count [Calc].",
       "facts": [
         {
           "id": "msft-buybacks",
@@ -581,12 +703,13 @@
         },
         {
           "id": "msft-buybacks-mdna",
-          "label": "Share repurchases cited in MD&A",
-          "value": 16.7,
-          "unit": "usd_b",
+          "label": "Repurchases under the share repurchase program",
+          "value": 16719,
+          "unit": "usd_m",
           "period": "FY2026",
           "tag": "[V]",
-          "source": "msft-ar26"
+          "source": "msft-10k-fy26",
+          "note": "Stockholders' equity note, share repurchases table (36M shares). Excludes shares repurchased to settle employee tax withholding."
         },
         {
           "id": "msft-div-growth",
@@ -597,6 +720,87 @@
           "tag": "[Calc]",
           "source": "msft-10k-fy26",
           "formula": "26,445 / 24,082 - 1"
+        },
+        {
+          "id": "msft-buyback-tax-fy26",
+          "label": "Shares repurchased to settle employee tax withholding",
+          "value": 5.6,
+          "unit": "usd_b",
+          "period": "FY2026",
+          "tag": "[V]",
+          "source": "msft-10k-fy26",
+          "note": "Stockholders' equity note. FY2025: $5.4B; FY2024: $5.3B."
+        },
+        {
+          "id": "msft-buyback-recon-fy26",
+          "label": "Cash flow repurchases less program repurchases",
+          "value": 5552,
+          "unit": "usd_m",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "22,271 - 16,719",
+          "note": "Matches the $5.6B tax-withholding disclosure within rounding."
+        },
+        {
+          "id": "msft-buyback-equity-fy26",
+          "label": "Common stock repurchased (equity statement)",
+          "value": 22286,
+          "unit": "usd_m",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "Paid-in capital 6,105 + retained earnings 16,181",
+          "note": "$15M above the cash flow line; settlement timing is the usual cause but the filing does not say."
+        },
+        {
+          "id": "msft-buyback-recon-fy25",
+          "label": "Cash flow repurchases less program repurchases",
+          "value": 5420,
+          "unit": "usd_m",
+          "period": "FY2025",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "18,420 - 13,000",
+          "note": "Tax-withholding disclosure: $5.4B."
+        },
+        {
+          "id": "msft-buyback-q1-cf",
+          "label": "Common stock repurchased (cash flow)",
+          "value": 4379,
+          "unit": "usd_m",
+          "period": "Q1 FY2027",
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "id": "msft-buyback-q1-program",
+          "label": "Repurchases under the share repurchase program",
+          "value": 2925,
+          "unit": "usd_m",
+          "period": "Q1 FY2027",
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27",
+          "note": "6M shares; $37.7B of the $60.0B program remained at September 30, 2026."
+        },
+        {
+          "id": "msft-buyback-q1-tax",
+          "label": "Shares repurchased to settle employee tax withholding",
+          "value": 1.5,
+          "unit": "usd_b",
+          "period": "Q1 FY2027",
+          "tag": "[V]",
+          "source": "msft-10q-q1fy27"
+        },
+        {
+          "id": "msft-buyback-tax-share",
+          "label": "Tax-withholding share of cash repurchases",
+          "value": 24.9,
+          "unit": "pct",
+          "period": "FY2026",
+          "tag": "[Calc]",
+          "source": "msft-10k-fy26",
+          "formula": "5,552 / 22,271"
         }
       ]
     }
@@ -1074,7 +1278,7 @@
     },
     "baselineTag": "[V]",
     "baselineSource": "msft-10k-fy26",
-    "baselineNotes": "Operating expenses are R&D, sales and marketing, and general and administrative. Depreciation is the cash flow line 'depreciation, amortization, and other'.",
+    "baselineNotes": "Operating expenses are R&D, sales and marketing, and general and administrative. Depreciation is the cash flow line 'depreciation, amortization, and other'. Capex is cash additions to property and equipment; finance leases added another $24.6B of right-of-use assets in FY2026, so drag capital spending up about 7 points to see the all-in view.",
     "scenarios": {
       "bull": {
         "revenueGrowthPct": 21,
@@ -1098,12 +1302,42 @@
         "rationale": "[Est] Cloud growth decelerates while committed infrastructure spending keeps rising, so depreciation pressures gross margin."
       }
     },
-    "note": "[Est] Scenario drivers are illustrative assumptions, not guidance or consensus. No consensus estimates were sourced, so sensitivity is measured against FY2026 actuals and the base case."
+    "note": "[Est] Scenario drivers are illustrative assumptions, not guidance or consensus. The Street benchmark rows compare each case with the published consensus [V2] and the company's outlook [V2].",
+    "street": [
+      {
+        "kind": "consensus",
+        "label": "Street revenue consensus",
+        "period": "FY2027",
+        "revenueGrowthLowPct": 19.3,
+        "revenueGrowthHighPct": 19.3,
+        "tag": "[V2]",
+        "source": "wallst247-msft-consensus",
+        "asOf": "2026-12-02",
+        "note": "About $396B of FY2027 revenue, up roughly 19% [V2]; growth here is 396,000 / 331,839 - 1 [Calc]. The article names no data provider or analyst count, so treat it as indicative.",
+        "eps": {
+          "value": 20.01,
+          "basis": "FY2027 EPS consensus",
+          "tag": "[V2]",
+          "source": "wallst247-msft-consensus"
+        }
+      },
+      {
+        "kind": "guidance",
+        "label": "Company outlook",
+        "period": "FY2027",
+        "revenueGrowthLowPct": 10,
+        "revenueGrowthHighPct": null,
+        "tag": "[V2]",
+        "source": "fool-msft-q4fy26-call",
+        "asOf": "2026-07-29",
+        "note": "On the Q4 FY2026 call the CFO said Microsoft expects another fiscal year of double-digit revenue and operating income growth [V2], read here as 10% or more."
+      }
+    ]
   },
   "openQuestions": [
-    "Capital spending including finance leases was not pulled; total infrastructure commitment is understated by the cash capex line.",
     "The share of RPO due within twelve months and RPO growth excluding OpenAI come from a secondary report of the call [V2]; confirm in the 10-K revenue footnote.",
-    "Repurchases in the cash flow statement differ from the MD&A figure; the reconciling item (likely shares withheld for taxes) is not verified."
+    "Microsoft's own capex-including-finance-leases figures ($45.2B for Q1 FY2027, $5.6B of Q4 FY2026 finance leases) run $0.5B to $0.6B above the filings' finance-lease right-of-use line; the company does not define its metric in the 10-K or 10-Q.",
+    "The Street consensus comes from one secondary article that does not name its data provider [V2]; refresh it from a named provider before relying on it."
   ],
   "sources": [
     {
@@ -1160,6 +1394,24 @@
       "id": "fool-msft-rpo",
       "label": "The Motley Fool on Microsoft's FY2026 Q4 call (secondary)",
       "url": "https://fool.com/investing/2026/07/31/microsoft-has-678-billion-of-revenue-already-under",
+      "tag": "[V2]"
+    },
+    {
+      "id": "zacks-msft-q1fy27",
+      "label": "Zacks on Microsoft's Q1 FY2027 results (secondary)",
+      "url": "https://www.zacks.com/stock/news/3018768/microsoft-q1-earnings-beat-estimates-as-cloud-accelerates",
+      "tag": "[V2]"
+    },
+    {
+      "id": "fool-msft-q4fy26-call",
+      "label": "Microsoft Q4 FY2026 earnings call transcript (The Motley Fool)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/08/07/microsoft-msft-q4-2026-earnings-call-transcript/",
+      "tag": "[V2]"
+    },
+    {
+      "id": "wallst247-msft-consensus",
+      "label": "24/7 Wall St. on Microsoft analyst estimates, December 2, 2026 (secondary; provider not named)",
+      "url": "https://247wallst.com/investing/2026/12/02/microsoft-stock-could-be-undervalued-heading-into-2027/",
       "tag": "[V2]"
     }
   ]

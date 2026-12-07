@@ -90,6 +90,7 @@ describe('dossiers', () => {
     ...d.takeaways.executive,
     ...Object.values(d.simulator.scenarios).map((s) => s.rationale),
     d.simulator.note,
+    ...d.simulator.street.map((b) => b.note),
   ];
   // Labels that contain digits but are not figures: form names, fiscal periods, years and the 20/80 rule.
   const stripLabels = (s: string) =>
@@ -187,6 +188,57 @@ describe('dossiers', () => {
     fcf.forEach((v, i) => expect(v).toBe((cfo[i] as number) - (capex[i] as number)));
     const fact = allFacts(msft).find((f) => f.id === 'msft-fcf-fy26')!;
     expect(fact.value).toBe(fcf[4]);
+  });
+
+  it('gives every simulator a sourced, dated Street benchmark', () => {
+    for (const d of dossiers) {
+      const sourceIds = new Set(d.sources.map((s) => s.id));
+      expect(d.simulator.street.length, d.ticker).toBeGreaterThan(0);
+      expect(allUnique(d.simulator.street.map((b) => b.label))).toBe(true);
+      for (const b of d.simulator.street) {
+        expect(['consensus', 'guidance']).toContain(b.kind);
+        expect(EVIDENCE).toContain(b.tag);
+        // An outside expectation is never a filed fact.
+        expect(['[V2]', '[Est]'], `${d.ticker} ${b.label}`).toContain(b.tag);
+        expect(sourceIds.has(b.source), `${d.ticker} ${b.label} source`).toBe(true);
+        expect(b.asOf).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(b.asOf <= d.asOf, `${b.label} dated after the dossier`).toBe(true);
+        expect(b.period).toBe(d.simulator.projectedYear);
+        expect(Number.isFinite(b.revenueGrowthLowPct)).toBe(true);
+        if (b.revenueGrowthHighPct !== null) expect(b.revenueGrowthHighPct).toBeGreaterThanOrEqual(b.revenueGrowthLowPct);
+        if (b.kind === 'consensus') expect(b.tag).toBe('[V2]');
+        if (b.eps) {
+          expect(sourceIds.has(b.eps.source)).toBe(true);
+          expect(b.eps.tag).toBe('[V2]');
+          expect(d.sources.find((s) => s.id === b.eps!.source)?.tag).toBe('[V2]');
+          expect(b.eps.value).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it('reconciles the F-103 MSFT capex and buyback figures to their inputs', () => {
+    const msft = dossiers.find((d) => d.ticker === 'MSFT')!;
+    const facts = new Map(allFacts(msft).map((f) => [f.id, f.value]));
+    const v = (id: string) => {
+      expect(facts.has(id), id).toBe(true);
+      return facts.get(id)!;
+    };
+    const capexRow = msft.snapshot.annual.rows.find((r) => r.metric === 'Additions to property and equipment')!.values;
+    expect(v('msft-capex-fl-fy26')).toBe((capexRow[4] as number) + v('msft-fl-rou-fy26'));
+    expect(v('msft-buyback-recon-fy26')).toBe(v('msft-buybacks') - v('msft-buybacks-mdna'));
+    // The residual matches the disclosed tax-withholding repurchases to within rounding of the $B figure.
+    expect(Math.abs(v('msft-buyback-recon-fy26') / 1000 - v('msft-buyback-tax-fy26'))).toBeLessThan(0.05);
+    expect(Math.abs((v('msft-buyback-q1-cf') - v('msft-buyback-q1-program')) / 1000 - v('msft-buyback-q1-tax'))).toBeLessThan(0.05);
+  });
+
+  it('sizes the CAT Q3 2026 dealer inventory change', () => {
+    const cat = dossiers.find((d) => d.ticker === 'CAT')!;
+    const facts = new Map(allFacts(cat).map((f) => [f.id, f]));
+    const q3 = facts.get('cat-dealer-ci-q3-26')!;
+    expect(q3.unit).toBe('usd_b');
+    expect(['[V]', '[V2]']).toContain(q3.tag);
+    expect(facts.get('cat-dealer-ci-q3-yoy')!.value).toBeCloseTo(q3.value - facts.get('cat-dealer-ci-q3-25')!.value, 6);
   });
 
   it('matches the simulator baseline to the snapshot', () => {

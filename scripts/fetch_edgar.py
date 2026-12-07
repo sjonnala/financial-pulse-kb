@@ -79,6 +79,12 @@ METRICS: tuple[Metric, ...] = (
     Metric("dilutedShares", ("WeightedAverageNumberOfDilutedSharesOutstanding",), "duration", unit="shares", label="Diluted shares"),
     Metric("operatingCashFlow", ("NetCashProvidedByUsedInOperatingActivities",), "duration", label="Cash from operations"),
     Metric("capex", ("PaymentsToAcquirePropertyPlantAndEquipment",), "duration", label="Additions to property and equipment"),
+    Metric(
+        "financeLeaseAssetsObtained",
+        ("RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability",),
+        "duration",
+        label="Right-of-use assets obtained for finance leases",
+    ),
     Metric("stockBasedComp", ("ShareBasedCompensation",), "duration", label="Stock-based compensation"),
     Metric("buybacks", ("PaymentsForRepurchaseOfCommonStock",), "duration", label="Common stock repurchased"),
     Metric("dividendsPaid", ("PaymentsOfDividendsCommonStock", "PaymentsOfDividends"), "duration", label="Dividends paid"),
@@ -335,6 +341,13 @@ def derive(metrics: dict) -> dict[str, dict]:
             put("fcfMarginPct", "freeCashFlow / revenue * 100", fcf / rev * 100)
         if ni:
             put("fcfToNetIncomePct", "freeCashFlow / netIncome * 100", fcf / ni * 100)
+    # Cash capex misses data centers taken on finance leases; adding the lease note's
+    # right-of-use assets gives the all-in infrastructure spend.
+    fl = _v(metrics, "financeLeaseAssetsObtained")
+    if capex is not None and fl is not None:
+        put("capexInclFinanceLeases", "capex + financeLeaseAssetsObtained", capex + fl)
+        if rev:
+            put("capexInclFinanceLeasesPctRevenue", "(capex + financeLeaseAssetsObtained) / revenue * 100", (capex + fl) / rev * 100)
     return out
 
 

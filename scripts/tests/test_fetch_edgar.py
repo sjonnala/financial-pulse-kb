@@ -120,6 +120,12 @@ class NormalizeTest(unittest.TestCase):
         self.assertAlmostEqual(fy26["derived"]["fcfMarginPct"]["val"], 20.1866, places=3)
         q = out["quarterly"]["2026-07-01..2026-09-30"]["metrics"]
         self.assertEqual(q["revenue"]["val"], 92_279_000_000)
+        # F-103: capex including finance leases, from the lease note's right-of-use line.
+        self.assertEqual(fy26["metrics"]["financeLeaseAssetsObtained"]["val"], 24_608_000_000)
+        self.assertEqual(fy26["derived"]["capexInclFinanceLeases"]["val"], 140_556_000_000)
+        self.assertAlmostEqual(fy26["derived"]["capexInclFinanceLeasesPctRevenue"]["val"], 42.357, places=2)
+        q1 = out["quarterly"]["2026-07-01..2026-09-30"]["derived"]
+        self.assertEqual(q1["capexInclFinanceLeases"]["val"], 44_559_000_000)
         self.assertEqual(out["instants"]["2026-06-30"]["metrics"]["remainingPerformanceObligation"]["val"], 684_000_000_000)
 
     def test_cat_fixture_derives_gross_profit_and_skips_ytd(self):
@@ -140,6 +146,7 @@ class NormalizeTest(unittest.TestCase):
 class DerivedTest(unittest.TestCase):
     def test_derive_skips_missing_inputs(self):
         self.assertEqual(fe.derive({}), {})
+        self.assertNotIn("capexInclFinanceLeases", fe.derive({"capex": {"val": 10}}))
         d = fe.derive({"revenue": {"val": 200}, "operatingIncome": {"val": 50}})
         self.assertEqual(d["operatingMarginPct"]["val"], 25.0)
         self.assertNotIn("freeCashFlow", d)

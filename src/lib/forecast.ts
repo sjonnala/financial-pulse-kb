@@ -1,4 +1,4 @@
-import type { ForecastBaseline, ForecastDrivers, ScenarioKey, SimulatorSpec } from '../types';
+import type { ForecastBaseline, ForecastDrivers, ScenarioKey, SimulatorSpec, StreetBenchmark } from '../types';
 
 /**
  * One-year driver forecast, in USD millions.
@@ -152,4 +152,45 @@ export function clampDrivers(d: ForecastDrivers, ranges: Record<DriverKey, Drive
   const out = { ...d };
   for (const k of DRIVER_KEYS) out[k] = Math.min(ranges[k].max, Math.max(ranges[k].min, d[k]));
   return out;
+}
+
+export interface StreetRange {
+  /** Implied revenue at the low end of the benchmark, USD millions. */
+  low: number;
+  /** Implied revenue at the high end, or null when the benchmark is open-ended. */
+  high: number | null;
+}
+
+/** Revenue implied by a benchmark's growth range applied to the baseline year. */
+export function streetRevenue(b: ForecastBaseline, s: StreetBenchmark): StreetRange {
+  const at = (g: number) => b.revenue * (1 + g / 100);
+  return { low: at(s.revenueGrowthLowPct), high: s.revenueGrowthHighPct === null ? null : at(s.revenueGrowthHighPct) };
+}
+
+export type StreetPosition = 'above' | 'within' | 'below';
+
+export interface StreetComparison {
+  position: StreetPosition;
+  /** Revenue minus the nearest edge of the range (zero when inside it), USD millions. */
+  gap: number;
+  /** Growth minus the nearest edge of the growth range, in points (zero when inside it). */
+  gapPts: number;
+}
+
+/** Where a projected revenue sits against a benchmark. A point estimate counts as "within" only on a match to 0.05 points. */
+export function compareToStreet(b: ForecastBaseline, growthPct: number, s: StreetBenchmark): StreetComparison {
+  const lo = s.revenueGrowthLowPct;
+  const hi = s.revenueGrowthHighPct;
+  const tol = 0.05;
+  const revenueAt = (g: number) => b.revenue * (1 + g / 100);
+  if (growthPct < lo - tol) return { position: 'below', gap: revenueAt(growthPct) - revenueAt(lo), gapPts: growthPct - lo };
+  if (hi !== null && growthPct > hi + tol) return { position: 'above', gap: revenueAt(growthPct) - revenueAt(hi), gapPts: growthPct - hi };
+  return { position: 'within', gap: 0, gapPts: 0 };
+}
+
+/** Label for a benchmark's growth range: "19.3%", "14.0% to 19.0%" or "10.0% or more". */
+export function streetGrowthLabel(s: StreetBenchmark, fmt: (v: number) => string): string {
+  if (s.revenueGrowthHighPct === null) return `${fmt(s.revenueGrowthLowPct)} or more`;
+  if (s.revenueGrowthHighPct === s.revenueGrowthLowPct) return fmt(s.revenueGrowthLowPct);
+  return `${fmt(s.revenueGrowthLowPct)} to ${fmt(s.revenueGrowthHighPct)}`;
 }

@@ -1,4 +1,4 @@
-import { conceptById } from '../lib/data';
+import { conceptById, mbaConceptById, mbaTree, shortMbaTitle } from '../lib/data';
 import { formatCell, formatValue } from '../lib/format';
 import type {
   Concept,
@@ -29,6 +29,33 @@ function ConceptRefs({ ids }: { ids: string[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Labelled pills that open the MBA Business OS portal for each cross-linked course concept. */
+function MbaConceptLinks({ ids, metric }: { ids: string[]; metric: string }) {
+  const linked = ids.map((id) => mbaConceptById.get(id)).filter((c) => c !== undefined);
+  if (linked.length === 0) return null;
+  return (
+    <section className="mba-links" aria-label={`MBA Business OS concepts for ${metric}`}>
+      <h4 className="flag-title">MBA Business OS</h4>
+      <ul className="tag-list">
+        {linked.map((c) => (
+          <li key={c.id}>
+            <a
+              className="tag tag--link"
+              href={mbaTree.portalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={`${c.title} (${c.id}). Opens the MBA Business OS portal.`}
+              data-concept-id={c.id}
+            >
+              <span className="tag__course">{c.courseCode}</span> {shortMbaTitle(c.title)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -101,6 +128,7 @@ export function ConceptCard({ c }: { c: Concept }) {
           </ul>
         </section>
       </div>
+      <MbaConceptLinks ids={c.mbaConceptIds} metric={c.name} />
     </article>
   );
 }
@@ -299,7 +327,7 @@ export function DossierCard({ d }: { d: Dossier }) {
         </div>
       </section>
 
-      <ForecastSimulator spec={d.simulator} ticker={d.ticker} />
+      <ForecastSimulator spec={d.simulator} ticker={d.ticker} sources={d.sources} />
 
       <section className="dossier-section" aria-labelledby={`${d.ticker}-sources`}>
         <h4 id={`${d.ticker}-sources`}>Open questions and sources</h4>

@@ -39,6 +39,27 @@ export interface Concept {
   redFlags: string[];
   footnoteTraps: string[];
   tags: string[];
+  /** Cross-links to concept ids in the pinned mba-business-os skill tree (src/data/mba-skill-tree.json). */
+  mbaConceptIds: string[];
+}
+
+/** One concept in the pinned mba-business-os catalog. */
+export interface MbaConcept {
+  id: string;
+  pillarId: string;
+  courseCode: string;
+  title: string;
+}
+
+export interface MbaSkillTree {
+  source: string;
+  repo: string;
+  commit: string;
+  portalUrl: string;
+  hashAlgorithm: string;
+  conceptSetHash: string;
+  count: number;
+  concepts: MbaConcept[];
 }
 
 export type EvidenceTag = '[V]' | '[V2]' | '[Calc]' | '[Est]';
@@ -132,6 +153,33 @@ export interface ForecastBaseline {
   capex: number;
 }
 
+/** A published per-share figure shown beside a Street benchmark. */
+export interface StreetEps {
+  value: number;
+  basis: string;
+  tag: EvidenceTag;
+  source: string;
+}
+
+/**
+ * An outside revenue expectation to hold the scenarios against.
+ * consensus: a sell-side average reported by a third party. guidance: the company's own outlook.
+ * A point estimate has equal low and high; an open-ended outlook ("double digits") has a null high.
+ */
+export interface StreetBenchmark {
+  kind: 'consensus' | 'guidance';
+  label: string;
+  period: string;
+  revenueGrowthLowPct: number;
+  revenueGrowthHighPct: number | null;
+  tag: EvidenceTag;
+  source: string;
+  /** Date the figure was published or stated, YYYY-MM-DD. */
+  asOf: string;
+  note: string;
+  eps?: StreetEps;
+}
+
 export interface SimulatorSpec {
   baseYear: string;
   projectedYear: string;
@@ -140,6 +188,8 @@ export interface SimulatorSpec {
   baselineSource: string;
   baselineNotes: string;
   scenarios: Record<ScenarioKey, ScenarioSpec>;
+  /** Street and company benchmarks for the projected year. The first is the primary comparison. */
+  street: StreetBenchmark[];
   note: string;
 }
 

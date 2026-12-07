@@ -9,7 +9,8 @@
     "executiveLens": "Mix is a portfolio decision: where to invest, where to harvest and how to explain the shift to the board.",
     "redFlags": ["Growth driven by acquisitions while organic growth slows", "A large 'other' line absorbing the change"],
     "footnoteTraps": ["Segment recasts that change prior-period comparisons", "Constant-currency figures that differ sharply from reported figures"],
-    "tags": ["growth", "segments", "organic"]
+    "tags": ["growth", "segments", "organic"],
+    "mbaConceptIds": ["a500-03-income-statement-gross-margin", "a501-03-cvp-sales-mix"]
   },
   {
     "id": "price-volume-mix",
@@ -21,7 +22,8 @@
     "executiveLens": "Pricing power is a strategic asset. Leaders track how much price the market absorbs before volume gives way.",
     "redFlags": ["Volume declining for several quarters while price carries all the growth", "Price gains offset by rising dealer or channel inventory"],
     "footnoteTraps": ["Bridges presented only in investor decks, not in the filing", "Currency effects grouped with price"],
-    "tags": ["pricing", "volume", "cyclicals"]
+    "tags": ["pricing", "volume", "cyclicals"],
+    "mbaConceptIds": ["be500-01-elasticity-pricing-power", "a501-06-variance-analysis"]
   },
   {
     "id": "backlog-book-to-bill",
@@ -33,7 +35,8 @@
     "executiveLens": "Backlog sets production plans, hiring and supplier commitments for the next several quarters.",
     "redFlags": ["Backlog shrinking while revenue still grows", "Cancellations not disclosed alongside orders"],
     "footnoteTraps": ["Backlog definitions vary by company and are often non-GAAP", "Backlog that includes orders customers can cancel without penalty"],
-    "tags": ["orders", "cyclicals", "leading indicator"]
+    "tags": ["orders", "cyclicals", "leading indicator"],
+    "mbaConceptIds": ["a500-02-accrual-revenue-recognition", "a501-09-budgeting-forecasting"]
   },
   {
     "id": "rpo",
@@ -45,7 +48,8 @@
     "executiveLens": "RPO is the contracted base the operating plan starts from, and a measure of how sticky multi-year customer commitments are.",
     "redFlags": ["RPO growing much faster than revenue because of a few very large, long contracts", "Falling share of RPO due within twelve months"],
     "footnoteTraps": ["Companies may exclude some contracts using ASC 606 practical expedients", "Multi-year RPO does not mean the revenue arrives evenly"],
-    "tags": ["ASC 606", "contracted revenue", "software", "cloud"]
+    "tags": ["ASC 606", "contracted revenue", "software", "cloud"],
+    "mbaConceptIds": ["a500-02-accrual-revenue-recognition"]
   },
   {
     "id": "deferred-revenue",
@@ -57,7 +61,8 @@
     "executiveLens": "Billing terms are a lever: annual upfront billing funds growth, but shifting to monthly billing can depress reported deferred revenue.",
     "redFlags": ["Deferred revenue falling while revenue grows, without a stated billing change", "Large seasonal swings read as trend"],
     "footnoteTraps": ["Changes in billing frequency distort growth comparisons", "Deferred revenue covers only billed amounts, unlike RPO"],
-    "tags": ["contract liabilities", "billings", "software"]
+    "tags": ["contract liabilities", "billings", "software"],
+    "mbaConceptIds": ["a500-02-accrual-revenue-recognition", "a500-04-balance-sheet-working-capital"]
   },
   {
     "id": "gross-margin",
@@ -69,7 +74,8 @@
     "executiveLens": "Gross margin sets how much can be spent on research, sales and administration while still earning a target operating margin.",
     "redFlags": ["Margin expansion from cost reclassification rather than economics", "Rising depreciation in cost of revenue after heavy capital spending"],
     "footnoteTraps": ["Different companies place depreciation and amortization in different lines", "Segment gross margins may be unaudited supplemental data"],
-    "tags": ["margins", "pricing", "unit economics"]
+    "tags": ["margins", "pricing", "unit economics"],
+    "mbaConceptIds": ["a500-03-income-statement-gross-margin", "a501-02-contribution-margin-breakeven"]
   },
   {
     "id": "operating-leverage",
@@ -81,7 +87,8 @@
     "executiveLens": "Leaders decide which costs stay fixed and which flex with volume, and that choice shapes downturn resilience.",
     "redFlags": ["Margins held up by cutting research or maintenance spending", "Operating expenses growing faster than revenue for several periods"],
     "footnoteTraps": ["Restructuring charges moved in and out of operating income", "Gains on asset sales included in operating income"],
-    "tags": ["margins", "fixed costs", "cyclicals"]
+    "tags": ["margins", "fixed costs", "cyclicals"],
+    "mbaConceptIds": ["a501-01-cost-behavior-operating-leverage", "a501-02-contribution-margin-breakeven"]
   },
   {
     "id": "segment-mix",
@@ -93,7 +100,8 @@
     "executiveLens": "Segment reporting reflects how the chief operating decision maker allocates resources and judges leaders.",
     "redFlags": ["Corporate costs left unallocated and growing", "Frequent segment redefinitions"],
     "footnoteTraps": ["Segment profit measures are management-defined and may differ from GAAP operating income", "Recast prior periods after reorganizations"],
-    "tags": ["segments", "ASC 280", "portfolio"]
+    "tags": ["segments", "ASC 280", "portfolio"],
+    "mbaConceptIds": ["a501-03-cvp-sales-mix", "a501-07-transfer-pricing"]
   },
   {
     "id": "cfo-to-net-income",
@@ -105,7 +113,8 @@
     "executiveLens": "Cash, not accounting profit, funds investment, dividends and buybacks. Boards watch conversion closely.",
     "redFlags": ["Net income rising while operating cash flow falls", "CFO lifted by one-off working capital releases"],
     "footnoteTraps": ["Receivable factoring and supplier finance programs can shift cash between periods", "Non-cash gains included in net income"],
-    "tags": ["cash flow", "accruals", "forensics"]
+    "tags": ["cash flow", "accruals", "forensics"],
+    "mbaConceptIds": ["a500-05-cash-flow-fcf", "a500-11-earnings-quality", "a500-17-earnings-management-incentive-kink"]
   },
   {
     "id": "free-cash-flow",
@@ -117,7 +126,8 @@
     "executiveLens": "FCF sets the capital allocation budget across dividends, buybacks, acquisitions and debt reduction.",
     "redFlags": ["FCF propped up by deferring necessary capital spending", "Company-defined FCF that excludes items most analysts would include"],
     "footnoteTraps": ["Finance leases may sit outside capital expenditures", "Definitions differ between companies"],
-    "tags": ["cash flow", "non-GAAP", "valuation"]
+    "tags": ["cash flow", "non-GAAP", "valuation"],
+    "mbaConceptIds": ["a500-05-cash-flow-fcf", "f502-02-fcff-dcf"]
   },
   {
     "id": "gaap-vs-non-gaap",
@@ -129,7 +139,8 @@
     "executiveLens": "Non-GAAP measures often drive compensation targets, so their definitions shape behavior.",
     "redFlags": ["Recurring 'one-time' charges", "Exclusion of normal operating costs such as stock-based compensation"],
     "footnoteTraps": ["Definitions change between periods", "Adjusted figures in compensation plans may differ from those in earnings releases"],
-    "tags": ["non-GAAP", "adjustments", "Regulation G"]
+    "tags": ["non-GAAP", "adjustments", "Regulation G"],
+    "mbaConceptIds": ["a500-11-earnings-quality", "a500-17-earnings-management-incentive-kink"]
   },
   {
     "id": "sbc",
@@ -141,7 +152,8 @@
     "executiveLens": "Equity is a talent tool, but buybacks spent only to offset dilution return nothing net to owners.",
     "redFlags": ["SBC growing faster than revenue", "Share count rising despite large buybacks"],
     "footnoteTraps": ["SBC added back in operating cash flow, which inflates FCF", "Grant-date values can differ widely from realized value"],
-    "tags": ["dilution", "compensation", "non-GAAP"]
+    "tags": ["dilution", "compensation", "non-GAAP"],
+    "mbaConceptIds": ["a500-10-equity-sbc"]
   },
   {
     "id": "dso",
@@ -153,7 +165,8 @@
     "executiveLens": "Collection terms trade off sales growth against cash. Sales incentives can quietly lengthen DSO.",
     "redFlags": ["Receivables growing much faster than revenue", "Large receivables recorded at quarter end"],
     "footnoteTraps": ["Factored receivables removed from the balance sheet lower DSO", "Unbilled receivables reported separately"],
-    "tags": ["receivables", "working capital", "forensics"]
+    "tags": ["receivables", "working capital", "forensics"],
+    "mbaConceptIds": ["a500-04-balance-sheet-working-capital", "a500-08-receivables-allowance", "a500-16-forensic-distress-manipulation-scores"]
   },
   {
     "id": "dio",
@@ -165,7 +178,8 @@
     "executiveLens": "Inventory policy balances service levels against cash tied up and obsolescence risk.",
     "redFlags": ["Inventory growth well ahead of sales growth", "Rising finished goods share of inventory"],
     "footnoteTraps": ["LIFO versus FIFO changes comparability", "Inventory held by dealers or distributors is outside the company's balance sheet"],
-    "tags": ["inventory", "working capital", "cyclicals"]
+    "tags": ["inventory", "working capital", "cyclicals"],
+    "mbaConceptIds": ["a500-04-balance-sheet-working-capital", "a500-07-inventory-valuation"]
   },
   {
     "id": "dpo",
@@ -177,7 +191,8 @@
     "executiveLens": "Paying suppliers later funds the business cheaply, at the cost of supplier relationships and resilience.",
     "redFlags": ["Operating cash flow growth that comes mostly from stretching payables", "Sudden DPO jumps near period end"],
     "footnoteTraps": ["Supplier finance programs, which have required disclosure under ASU 2022-04, can hide stretched payables"],
-    "tags": ["payables", "working capital", "supplier finance"]
+    "tags": ["payables", "working capital", "supplier finance"],
+    "mbaConceptIds": ["a500-04-balance-sheet-working-capital"]
   },
   {
     "id": "cash-conversion-cycle",
@@ -189,7 +204,8 @@
     "executiveLens": "Every day cut from the cycle releases cash that would otherwise need financing.",
     "redFlags": ["Cycle lengthening while management talks of efficiency", "Improvement driven only by DPO"],
     "footnoteTraps": ["Seasonal businesses need same-quarter comparisons", "Averages versus period-end balances change the result"],
-    "tags": ["working capital", "cash flow"]
+    "tags": ["working capital", "cash flow"],
+    "mbaConceptIds": ["a500-04-balance-sheet-working-capital", "op502-02-littles-law-lead-time-cycle-time"]
   },
   {
     "id": "capex-intensity",
@@ -201,7 +217,8 @@
     "executiveLens": "Capital spending is a bet on future demand. Leaders must explain expected returns and the timing to the board.",
     "redFlags": ["Capital spending well above depreciation for years without revenue acceleration", "Large commitments disclosed only in the commitments note"],
     "footnoteTraps": ["Finance leases and purchase commitments can sit outside reported capital expenditures", "Useful-life changes alter depreciation"],
-    "tags": ["capex", "investment", "depreciation"]
+    "tags": ["capex", "investment", "depreciation"],
+    "mbaConceptIds": ["a500-06-capex-depreciation", "a500-09-debt-leases-leverage"]
   },
   {
     "id": "buybacks-dividends",
@@ -213,7 +230,8 @@
     "executiveLens": "Buybacks are a statement that the shares are the best available investment, and boards should hold that view to a return test.",
     "redFlags": ["Buybacks funded by borrowing while leverage rises", "Payout above free cash flow for several years"],
     "footnoteTraps": ["Gross buybacks overstate returns when they mainly offset SBC dilution", "Authorizations are not commitments to buy"],
-    "tags": ["capital return", "dividends", "repurchases"]
+    "tags": ["capital return", "dividends", "repurchases"],
+    "mbaConceptIds": ["f502-06-capital-allocation-buybacks", "a500-10-equity-sbc"]
   },
   {
     "id": "roic-vs-wacc",
@@ -225,7 +243,8 @@
     "executiveLens": "ROIC versus WACC is the board's test for every investment, acquisition and capital return decision.",
     "redFlags": ["ROIC inflated by large write-offs that shrink invested capital", "Acquisitions that dilute ROIC for years"],
     "footnoteTraps": ["Goodwill and operating leases change invested capital materially", "WACC inputs are assumptions, not facts"],
-    "tags": ["returns", "valuation", "capital allocation"]
+    "tags": ["returns", "valuation", "capital allocation"],
+    "mbaConceptIds": ["f502-07-roic-vs-wacc", "f502-03-wacc-capm-beta", "a501-08-eva-residual-income"]
   },
   {
     "id": "debt-maturity-wall",
@@ -237,7 +256,8 @@
     "executiveLens": "Treasury teams ladder maturities and keep revolver capacity so funding never becomes the story.",
     "redFlags": ["Large maturities within two years without a refinancing plan", "Rising share of variable-rate debt"],
     "footnoteTraps": ["Off-balance-sheet guarantees and commitments", "Covenants disclosed only in exhibits"],
-    "tags": ["debt", "liquidity", "refinancing"]
+    "tags": ["debt", "liquidity", "refinancing"],
+    "mbaConceptIds": ["a500-09-debt-leases-leverage", "f502-05-capital-structure", "a500-16-forensic-distress-manipulation-scores"]
   },
   {
     "id": "captive-finance",
@@ -249,6 +269,7 @@
     "executiveLens": "Customer financing is a sales tool. Leaders must keep underwriting standards from loosening to hit volume targets.",
     "redFlags": ["Rising past-due receivables or write-offs", "Finance arm leverage rising faster than receivables"],
     "footnoteTraps": ["Consolidated figures mix industrial and finance debt; read the supplemental split", "Intercompany transactions between the industrial business and the finance arm"],
-    "tags": ["financing", "credit risk", "industrials"]
+    "tags": ["financing", "credit risk", "industrials"],
+    "mbaConceptIds": ["a500-09-debt-leases-leverage", "a500-08-receivables-allowance"]
   }
 ]

@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChipGroup } from './components/Chips';
 import { ConceptCard, DossierCard, EvidenceLegend, PlaybookCard, ResourceCard } from './components/Cards';
 import { ThemeToggle } from './components/ThemeToggle';
 import { concepts, dossiers, playbooks, resources } from './lib/data';
 import { buildIndex, MODULE_LABELS, MODULE_ORDER, search } from './lib/search';
 import { applyTheme, initialTheme, type Theme } from './lib/theme';
-import { readHash, writeHash, type Tab } from './lib/urlState';
+import { historyMode, readHash, sameState, writeHash, type ChangeKind, type Tab, type UrlState } from './lib/urlState';
 import type { ConceptCategory, ModuleKey, ResourceDomain, ResourceStatus, SearchDoc } from './types';
 
 const CATEGORY_OPTIONS: ConceptCategory[] = [
@@ -50,19 +50,54 @@ export default function App() {
   const initial = useMemo(() => readHash(typeof window === 'undefined' ? '' : window.location.hash), []);
 
   const [theme, setTheme] = useState<Theme>(() => initialTheme());
-  const [tab, setTab] = useState<Tab>(initial.tab);
-  const [query, setQuery] = useState(initial.q);
-  const [categories, setCategories] = useState<string[]>([]);
-  const [domains, setDomains] = useState<string[]>([]);
-  const [statuses, setStatuses] = useState<string[]>([]);
+  const [view, setView] = useState<UrlState>(initial);
+  const { tab, q: query, category: categories, domain: domains, status: statuses } = view;
   const inputRef = useRef<HTMLInputElement>(null);
+  /** Kind of the last change this page wrote to history; null after Back/Forward or an address edit. */
+  const lastKind = useRef<ChangeKind | null>(null);
+  const viewRef = useRef(view);
+  viewRef.current = view;
 
   useEffect(() => applyTheme(theme), [theme]);
 
+  // Normalize the address on load without adding a history entry.
   useEffect(() => {
-    const next = writeHash({ tab, q: query });
-    if (window.location.hash !== next) window.history.replaceState(null, '', next);
-  }, [tab, query]);
+    const canonical = writeHash(viewRef.current);
+    if (window.location.hash !== canonical) window.history.replaceState(null, '', canonical);
+  }, []);
+
+  // Back, Forward and hand-edited addresses: the URL is the source of truth, so read it and never write back.
+  useEffect(() => {
+    const sync = () => {
+      const next = readHash(window.location.hash);
+      lastKind.current = null;
+      if (!sameState(next, viewRef.current)) setView(next);
+    };
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
+  }, []);
+
+  /** Applies a user change and records it in history (push for navigation, replace while typing). */
+  const commit = useCallback((patch: Partial<UrlState>, kind: ChangeKind) => {
+    const next = { ...viewRef.current, ...patch };
+    if (sameState(next, viewRef.current)) return;
+    const hash = writeHash(next);
+    if (historyMode(kind, lastKind.current) === 'push') window.history.pushState(null, '', hash);
+    else window.history.replaceState(null, '', hash);
+    lastKind.current = kind;
+    viewRef.current = next;
+    setView(next);
+  }, []);
+
+  const setTab = (t: Tab) => commit({ tab: t }, 'nav');
+  const setQuery = (q: string) => commit({ q }, 'typing');
+  const setCategories = (category: string[]) => commit({ category }, 'nav');
+  const setDomains = (domain: string[]) => commit({ domain }, 'nav');
+  const setStatuses = (status: string[]) => commit({ status }, 'nav');
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
