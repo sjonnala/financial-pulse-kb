@@ -64,4 +64,30 @@ describe('ForecastSimulator', () => {
       expect(within(spread).getByText(usdM(results.bear.freeCashFlow))).toBeTruthy();
     });
   }
+
+  it('MSFT: holds each case against the Street consensus and the company outlook', () => {
+    const d = dossiers.find((x) => x.ticker === 'MSFT')!;
+    render(<ForecastSimulator spec={d.simulator} ticker="MSFT" sources={d.sources} />);
+    const table = screen.getByRole('table', { name: 'MSFT Street benchmark' });
+    expect(within(table).getAllByRole('row')).toHaveLength(1 + d.simulator.street.length);
+    // Base case growth sits below the consensus point and inside the open-ended outlook.
+    expect(screen.getByTestId('MSFT-street-consensus').textContent).toMatch(/^Below by 2\.3 pts \(-\$/);
+    expect(screen.getByTestId('MSFT-street-guidance').textContent).toBe('Within');
+    fireEvent.click(screen.getByRole('button', { name: 'Bull' }));
+    expect(screen.getByTestId('MSFT-street-consensus').textContent).toMatch(/^Above by 1\.7 pts/);
+    const spread = screen.getByRole('table', { name: 'MSFT scenario spread' });
+    expect(within(spread).getByRole('columnheader', { name: /Revenue vs street revenue consensus/ })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /24\/7 Wall St\./ })).toBeTruthy();
+  });
+
+  it('CAT: shows the guidance range and the EPS consensus with its source', () => {
+    const d = dossiers.find((x) => x.ticker === 'CAT')!;
+    render(<ForecastSimulator spec={d.simulator} ticker="CAT" sources={d.sources} />);
+    expect(screen.getByTestId('CAT-street-guidance').textContent).toBe('Within');
+    fireEvent.click(screen.getByRole('button', { name: 'Bear' }));
+    expect(screen.getByTestId('CAT-street-guidance').textContent).toMatch(/^Below by 4\.0 pts/);
+    expect(screen.getByText(/14\.0% to 19\.0%/)).toBeTruthy();
+    expect(screen.getByText(/\$27\.33/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Barchart via Yahoo Finance/ })).toBeTruthy();
+  });
 });

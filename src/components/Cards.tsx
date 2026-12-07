@@ -299,7 +299,7 @@ export function DossierCard({ d }: { d: Dossier }) {
         </div>
       </section>
 
-      <ForecastSimulator spec={d.simulator} ticker={d.ticker} />
+      <ForecastSimulator spec={d.simulator} ticker={d.ticker} sources={d.sources} />
 
       <section className="dossier-section" aria-labelledby={`${d.ticker}-sources`}>
         <h4 id={`${d.ticker}-sources`}>Open questions and sources</h4>

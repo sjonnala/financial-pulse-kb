@@ -5,11 +5,14 @@ import {
   baselineResult,
   cashConversion,
   clampDrivers,
+  compareToStreet,
   DRIVER_DIRECTION,
   DRIVER_KEYS,
   driverRanges,
   project,
   scenarioResults,
+  streetGrowthLabel,
+  streetRevenue,
   sensitivity,
 } from '../lib/forecast';
 import { formatValue, pct, signedPts, signedUsdM, usdM } from '../lib/format';
@@ -119,5 +122,44 @@ describe('formatting', () => {
     expect(formatValue(9.03, 'ratio')).toBe('9.03x');
     expect(formatValue(17.95, 'usd_per_share')).toBe('$17.95');
     expect(formatValue(null, 'usd_m')).toBe('n/a');
+  });
+});
+
+describe('Street benchmarks', () => {
+  const baseline = { revenue: 1000, grossProfit: 600, opex: 300, operatingIncome: 300, operatingCashFlow: 350, depreciation: 50, capex: 100 };
+  const range = { kind: 'guidance' as const, label: 'Outlook', period: 'FY1', revenueGrowthLowPct: 14, revenueGrowthHighPct: 19, tag: '[Est]' as const, source: 's', asOf: '2026-01-01', note: 'n' };
+  const point = { ...range, kind: 'consensus' as const, label: 'Consensus', revenueGrowthLowPct: 19.3, revenueGrowthHighPct: 19.3, tag: '[V2]' as const };
+  const open = { ...range, label: 'Double digits', revenueGrowthLowPct: 10, revenueGrowthHighPct: null };
+
+  it('turns a growth range into implied revenue', () => {
+    expect(streetRevenue(baseline, range).low).toBeCloseTo(1140, 6);
+    expect(streetRevenue(baseline, range).high).toBeCloseTo(1190, 6);
+    expect(streetRevenue(baseline, open).high).toBeNull();
+  });
+
+  it('places a case below, within or above a range', () => {
+    expect(compareToStreet(baseline, 16, range)).toEqual({ position: 'within', gap: 0, gapPts: 0 });
+    const below = compareToStreet(baseline, 10, range);
+    expect(below.position).toBe('below');
+    expect(below.gapPts).toBeCloseTo(-4, 6);
+    expect(below.gap).toBeCloseTo(-40, 6);
+    const above = compareToStreet(baseline, 21, range);
+    expect(above.position).toBe('above');
+    expect(above.gap).toBeCloseTo(20, 6);
+  });
+
+  it('treats a point estimate as a target and an open-ended outlook as a floor', () => {
+    expect(compareToStreet(baseline, 19.3, point).position).toBe('within');
+    expect(compareToStreet(baseline, 17, point).position).toBe('below');
+    expect(compareToStreet(baseline, 21, point).position).toBe('above');
+    expect(compareToStreet(baseline, 40, open).position).toBe('within');
+    expect(compareToStreet(baseline, 9, open).position).toBe('below');
+  });
+
+  it('labels ranges, points and floors', () => {
+    const f = (v: number) => `${v.toFixed(1)}%`;
+    expect(streetGrowthLabel(range, f)).toBe('14.0% to 19.0%');
+    expect(streetGrowthLabel(point, f)).toBe('19.3%');
+    expect(streetGrowthLabel(open, f)).toBe('10.0% or more');
   });
 });

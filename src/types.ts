@@ -132,6 +132,33 @@ export interface ForecastBaseline {
   capex: number;
 }
 
+/** A published per-share figure shown beside a Street benchmark. */
+export interface StreetEps {
+  value: number;
+  basis: string;
+  tag: EvidenceTag;
+  source: string;
+}
+
+/**
+ * An outside revenue expectation to hold the scenarios against.
+ * consensus: a sell-side average reported by a third party. guidance: the company's own outlook.
+ * A point estimate has equal low and high; an open-ended outlook ("double digits") has a null high.
+ */
+export interface StreetBenchmark {
+  kind: 'consensus' | 'guidance';
+  label: string;
+  period: string;
+  revenueGrowthLowPct: number;
+  revenueGrowthHighPct: number | null;
+  tag: EvidenceTag;
+  source: string;
+  /** Date the figure was published or stated, YYYY-MM-DD. */
+  asOf: string;
+  note: string;
+  eps?: StreetEps;
+}
+
 export interface SimulatorSpec {
   baseYear: string;
   projectedYear: string;
@@ -140,6 +167,8 @@ export interface SimulatorSpec {
   baselineSource: string;
   baselineNotes: string;
   scenarios: Record<ScenarioKey, ScenarioSpec>;
+  /** Street and company benchmarks for the projected year. The first is the primary comparison. */
+  street: StreetBenchmark[];
   note: string;
 }
 

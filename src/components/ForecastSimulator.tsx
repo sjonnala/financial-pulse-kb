@@ -2,6 +2,7 @@ import { useId, useMemo, useState } from 'react';
 import {
   baselineResult,
   clampDrivers,
+  compareToStreet,
   DRIVER_KEYS,
   DRIVER_LABELS,
   driverRanges,
@@ -9,22 +10,40 @@ import {
   SCENARIO_ORDER,
   scenarioResults,
   sensitivity,
+  streetGrowthLabel,
+  streetRevenue,
   type DriverKey,
   type ForecastResult,
+  type StreetComparison,
 } from '../lib/forecast';
 import { pct, signedPts, signedUsdM, usdM } from '../lib/format';
-import type { ForecastDrivers, ScenarioKey, SimulatorSpec } from '../types';
+import type { DossierSource, ForecastDrivers, ScenarioKey, SimulatorSpec } from '../types';
 
 const SCENARIO_LABELS: Record<ScenarioKey, string> = { bull: 'Bull', base: 'Base', bear: 'Bear' };
 
 type Selection = ScenarioKey | 'custom';
+
+const POSITION_LABELS = { above: 'Above', within: 'Within', below: 'Below' } as const;
+
+/** "Within", or "Below by 2.3 pts (-$7.6B)". */
+function positionText(c: StreetComparison): string {
+  if (c.position === 'within') return POSITION_LABELS.within;
+  return `${POSITION_LABELS[c.position]} by ${Math.abs(Math.round(c.gapPts * 10) / 10).toFixed(1)} pts (${signedUsdM(c.gap)})`;
+}
 
 function driversOf(spec: SimulatorSpec, key: ScenarioKey): ForecastDrivers {
   const { revenueGrowthPct, grossMarginPct, opexPct, capexPct } = spec.scenarios[key];
   return { revenueGrowthPct, grossMarginPct, opexPct, capexPct };
 }
 
-export function ForecastSimulator({ spec, ticker }: { spec: SimulatorSpec; ticker: string }) {
+interface ForecastSimulatorProps {
+  spec: SimulatorSpec;
+  ticker: string;
+  /** Dossier sources, so each Street benchmark can link to where it came from. */
+  sources?: DossierSource[];
+}
+
+export function ForecastSimulator({ spec, ticker, sources = [] }: ForecastSimulatorProps) {
   const uid = useId();
   const ranges = useMemo(() => driverRanges(spec), [spec]);
   const [selection, setSelection] = useState<Selection>('base');
@@ -58,6 +77,8 @@ export function ForecastSimulator({ spec, ticker }: { spec: SimulatorSpec; ticke
   const delta = (a: number, b: number, kind: 'usd' | 'pct') => (kind === 'usd' ? signedUsdM(a - b) : signedPts(a - b));
 
   const scenarioLabel = selection === 'custom' ? 'Custom' : SCENARIO_LABELS[selection];
+  const sourceById = new Map(sources.map((src) => [src.id, src]));
+  const primary = spec.street[0];
 
   return (
     <section className="simulator" aria-label={`${ticker} forecast driver simulator`}>
@@ -143,6 +164,88 @@ export function ForecastSimulator({ spec, ticker }: { spec: SimulatorSpec; ticke
         </table>
       </div>
 
+      {spec.street.length > 0 && (
+        <div className="street">
+          <div className="table-scroll">
+            <table className="data-table" aria-label={`${ticker} Street benchmark`}>
+              <caption className="table-caption">
+                {scenarioLabel} case against the Street and the company outlook, {spec.projectedYear}
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Benchmark</th>
+                  <th scope="col">Revenue growth</th>
+                  <th scope="col">
+                    Implied revenue <code className="evidence">[Calc]</code>
+                  </th>
+                  <th scope="col">{scenarioLabel} case</th>
+                </tr>
+              </thead>
+              <tbody>
+                {spec.street.map((b) => {
+                  const range = streetRevenue(spec.baseline, b);
+                  const implied =
+                    range.high === null
+                      ? `${usdM(range.low)} or more`
+                      : range.high === range.low
+                        ? usdM(range.low)
+                        : `${usdM(range.low)} to ${usdM(range.high)}`;
+                  return (
+                    <tr key={b.label}>
+                      <th scope="row">
+                        {b.label} <code className="evidence">{b.tag}</code>
+                      </th>
+                      <td>{streetGrowthLabel(b, (v) => pct(v))}</td>
+                      <td>{implied}</td>
+                      <td data-testid={`${ticker}-street-${b.kind}`}>
+                        {positionText(compareToStreet(spec.baseline, drivers.revenueGrowthPct, b))}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <ul className="street__notes small">
+            {spec.street.map((b) => {
+              const src = sourceById.get(b.source);
+              const epsSrc = b.eps ? sourceById.get(b.eps.source) : undefined;
+              return (
+                <li key={b.label}>
+                  <strong>{b.label}</strong> <span className="muted">· {b.kind === 'consensus' ? 'analyst consensus' : 'company guidance'}, as of {b.asOf}.</span>{' '}
+                  {b.note}
+                  {b.eps && (
+                    <>
+                      {' '}
+                      {b.eps.basis}: ${b.eps.value.toFixed(2)} <code className="evidence">{b.eps.tag}</code>
+                      {epsSrc && epsSrc.id !== b.source && (
+                        <>
+                          {' '}
+                          (
+                          <a href={epsSrc.url} target="_blank" rel="noopener noreferrer">
+                            {epsSrc.label}
+                          </a>
+                          )
+                        </>
+                      )}
+                      .
+                    </>
+                  )}
+                  {src && (
+                    <>
+                      {' '}
+                      <a href={src.url} target="_blank" rel="noopener noreferrer">
+                        {src.label}
+                      </a>
+                    </>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
       <div className="sim-grid">
         <div className="table-scroll">
           <table className="data-table" aria-label={`${ticker} sensitivity`}>
@@ -174,6 +277,7 @@ export function ForecastSimulator({ spec, ticker }: { spec: SimulatorSpec; ticke
                 <th scope="col">Operating income</th>
                 <th scope="col">Free cash flow</th>
                 <th scope="col">FCF margin</th>
+                {primary && <th scope="col">Revenue vs {primary.label.toLowerCase()}</th>}
               </tr>
             </thead>
             <tbody>
@@ -183,6 +287,9 @@ export function ForecastSimulator({ spec, ticker }: { spec: SimulatorSpec; ticke
                   <td>{usdM(scenarios[key].operatingIncome)}</td>
                   <td>{usdM(scenarios[key].freeCashFlow)}</td>
                   <td>{pct(scenarios[key].fcfMarginPct)}</td>
+                  {primary && (
+                    <td>{positionText(compareToStreet(spec.baseline, spec.scenarios[key].revenueGrowthPct, primary))}</td>
+                  )}
                 </tr>
               ))}
             </tbody>

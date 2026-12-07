@@ -297,7 +297,7 @@
       "id": "cat-flag-dealer",
       "title": "Dealer inventory: is the volume real demand or channel fill?",
       "severity": "watch",
-      "finding": "Dealers cut inventory by about $0.5B in FY2025, and management expected a build of more than $1B in Q1 2026 [V2]. The Q3 2026 release says dealer inventory changes contributed to volume in Construction Industries in Latin America and Asia/Pacific and in Resource Industries [V2]. The dealer inventory dollar change for Q3 2026 was not pulled here, so treat part of the volume gain as possible restocking until it is.",
+      "finding": "Dealers cut inventory by about $0.5B in FY2025 [V2]. In Q3 2026, Construction Industries dealer inventory rose about $0.3B, against about $0.6B in Q3 2025 [V2], so restocking added less to volume than a year earlier and management called it a modest headwind [V2]. Management expects a seasonal draw of about $1.6B in Q4 2026, against $0.6B in Q4 2025, a roughly $1B year-over-year volume headwind [V2], while still ending 2026 about $0.7B above year-end 2025 [V2]. These dollar figures come from the call and cover Construction Industries; neither the release nor the 10-Q gives a dollar change, so Resource Industries restocking is not sized here.",
       "facts": [
         {
           "id": "cat-dealer-fy25",
@@ -327,6 +327,55 @@
           "period": "Q3 2026",
           "tag": "[V]",
           "source": "cat-ir-3q26"
+        },
+        {
+          "id": "cat-dealer-ci-q3-26",
+          "label": "Construction Industries dealer inventory change",
+          "value": 0.3,
+          "unit": "usd_b",
+          "period": "Q3 2026",
+          "tag": "[V2]",
+          "source": "cat-call-3q26",
+          "note": "CFO on the Q3 2026 call. Not stated in the release or the 10-Q."
+        },
+        {
+          "id": "cat-dealer-ci-q3-25",
+          "label": "Construction Industries dealer inventory change",
+          "value": 0.6,
+          "unit": "usd_b",
+          "period": "Q3 2025",
+          "tag": "[V2]",
+          "source": "cat-call-3q26"
+        },
+        {
+          "id": "cat-dealer-ci-q3-yoy",
+          "label": "Change in dealer build, year over year",
+          "value": -0.3,
+          "unit": "usd_b",
+          "period": "Q3 2026 vs Q3 2025",
+          "tag": "[Calc]",
+          "source": "cat-call-3q26",
+          "formula": "0.3 - 0.6"
+        },
+        {
+          "id": "cat-dealer-ci-q4-26e",
+          "label": "Expected Construction Industries dealer inventory change",
+          "value": -1.6,
+          "unit": "usd_b",
+          "period": "Q4 2026 outlook",
+          "tag": "[V2]",
+          "source": "cat-call-3q26",
+          "note": "An outlook, not a result. Q4 2025 actual: about -$0.6B."
+        },
+        {
+          "id": "cat-dealer-ci-ye26e",
+          "label": "Expected dealer inventory, year-end 2026 vs year-end 2025",
+          "value": 0.7,
+          "unit": "usd_b",
+          "period": "FY2026 outlook",
+          "tag": "[V2]",
+          "source": "cat-call-3q26",
+          "note": "CEO: almost $0.7B more than at the end of 2025."
         }
       ]
     },
@@ -334,7 +383,7 @@
       "id": "cat-flag-backlog",
       "title": "Backlog has grown faster than the company can ship",
       "severity": "watch",
-      "finding": "Backlog was reported at $51B at the end of 2025 [V2] and about $78B in Q3 2026 [V2]. The 10-Q discloses a $49.4B remaining performance obligation, about one-third due within twelve months [V]. Backlog and RPO measure different things, so the gap needs the 10-Q definitions before any book-to-bill math.",
+      "finding": "Backlog was reported at $51B at the end of 2025 [V2] and a record $78B in Q3 2026, up about $38B or 96% from a year earlier, with 58% expected to ship within twelve months [V2]. The 10-Q discloses a $49.4B remaining performance obligation, about one-third due within twelve months [V]. Backlog and RPO measure different things, so the gap needs the 10-Q definitions before any book-to-bill math.",
       "facts": [
         {
           "id": "cat-backlog-ye25",
@@ -352,8 +401,8 @@
           "unit": "usd_b",
           "period": "Q3 2026",
           "tag": "[V2]",
-          "source": "utilitydive-cat-3q26",
-          "note": "Reported as nearly double a year earlier."
+          "source": "cat-call-3q26",
+          "note": "CEO on the Q3 2026 call: up about $38B, or 96%, from Q3 2025; 58% expected to ship within twelve months."
         },
         {
           "id": "cat-rpo-q3",
@@ -371,7 +420,7 @@
           "unit": "ratio",
           "period": "Q3 2026",
           "tag": "[Calc]",
-          "source": "utilitydive-cat-3q26",
+          "source": "cat-call-3q26",
           "formula": "78,000 / 67,589"
         }
       ]
@@ -1008,13 +1057,33 @@
         "rationale": "[Est] Dealers cut inventory in Q4 and tariff costs rise as guided, while Power & Energy capacity spending continues."
       }
     },
-    "note": "[Est] Scenario drivers are illustrative assumptions, not guidance or consensus. No consensus estimates were sourced, so sensitivity is measured against FY2025 actuals and the base case."
+    "note": "[Est] Scenario drivers are illustrative assumptions, not guidance or consensus. No public FY2026 revenue consensus was found, so the Street benchmark row uses the company's outlook [V2] as the anchor, with its range read as an assumption [Est].",
+    "street": [
+      {
+        "kind": "guidance",
+        "label": "Company outlook (Street anchor)",
+        "period": "FY2026",
+        "revenueGrowthLowPct": 14,
+        "revenueGrowthHighPct": 19,
+        "tag": "[Est]",
+        "source": "cat-call-3q26",
+        "asOf": "2026-10-29",
+        "note": "On the Q3 2026 call management kept full-year 2026 sales and revenues growth at mid-to-high teens [V2]; reading that as 14% to 19% is an assumption [Est]. Nine-month growth was 21.0% [Calc], so that range implies Q4 2026 revenue anywhere from about 4% lower to 14% higher than Q4 2025 [Calc].",
+        "eps": {
+          "value": 27.33,
+          "basis": "FY2026 adjusted EPS consensus, 23 analysts",
+          "tag": "[V2]",
+          "source": "barchart-cat-eps"
+        }
+      }
+    ]
   },
   "openQuestions": [
-    "Dealer inventory change in dollars for Q3 2026 was not pulled from the release or call.",
-    "Backlog figures come from the call transcript and press coverage [V2]; the 10-Q discloses RPO, which is defined differently.",
+    "Q3 2026 dealer inventory dollars come from the call [V2] and cover Construction Industries only; Resource Industries restocking, which the release says lifted mining sales, is not sized.",
+    "Backlog figures come from the call transcripts [V2]; the 10-Q discloses RPO, which is defined differently.",
     "Segment results for Q3 2026 come from a mirror of the company release [V2]; confirm against the 10-Q segment note.",
-    "Nine-month 2025 profit attributable and diluted EPS were not pulled."
+    "Nine-month 2025 profit attributable and diluted EPS were not pulled.",
+    "No public FY2026 revenue consensus was found after the Q3 2026 results; the Street row uses company guidance instead. The EPS consensus is from one secondary article [V2]."
   ],
   "sources": [
     {
@@ -1062,9 +1131,15 @@
       "tag": "[V2]"
     },
     {
-      "id": "utilitydive-cat-3q26",
-      "label": "Utility Dive on Caterpillar's Q3 2026 results (secondary)",
-      "url": "https://www.utilitydive.com/news/caterpillar-posts-highest-sales-quarter-ever-data-centers-q3-2026/873586/",
+      "id": "cat-call-3q26",
+      "label": "Caterpillar Q3 2026 earnings call transcript",
+      "url": "https://s25.q4cdn.com/358376879/files/content_files/3Q2026-Transcript-FINAL_PM.pdf",
+      "tag": "[V2]"
+    },
+    {
+      "id": "barchart-cat-eps",
+      "label": "Barchart via Yahoo Finance on Caterpillar analyst estimates, November 17, 2026 (secondary)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/caterpillar-stock-analyst-estimates-ratings-155436792.html",
       "tag": "[V2]"
     }
   ]
