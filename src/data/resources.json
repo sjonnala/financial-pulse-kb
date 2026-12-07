@@ -1,0 +1,203 @@
+[
+  {
+    "id": "sec-edgar",
+    "title": "SEC EDGAR filing search",
+    "type": "Primary source",
+    "url": "https://www.sec.gov/edgar/search/",
+    "domains": ["filings"],
+    "status": "Queued",
+    "cost": "Free",
+    "notes": "Primary source for 10-K, 10-Q, 8-K and proxy filings, with full-text search.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "sec-edgar-api",
+    "title": "SEC EDGAR APIs (data.sec.gov)",
+    "type": "API",
+    "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "domains": ["filings", "modeling"],
+    "status": "Queued",
+    "cost": "Free",
+    "notes": "Submissions and XBRL company facts as JSON, no API key. SEC asks automated clients to send a descriptive User-Agent and respect its rate limits. Planned data source for the F-102 fetch script.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "edgartools",
+    "title": "edgartools (Python library)",
+    "type": "Library",
+    "url": "https://github.com/dgunning/edgartools",
+    "domains": ["filings", "modeling"],
+    "status": "Queued",
+    "cost": "Free",
+    "notes": "Open-source Python wrapper for EDGAR filings and XBRL financials.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "last10k",
+    "title": "Last10K",
+    "type": "Website",
+    "url": "https://www.last10k.com/",
+    "domains": ["filings", "forensics"],
+    "status": "Queued",
+    "cost": "Freemium",
+    "notes": "Filing reader with year-over-year and quarter-over-quarter redline views, useful for the risk factor diff step.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "capedge",
+    "title": "CapEdge",
+    "type": "Website",
+    "url": "https://capedge.com/",
+    "domains": ["filings", "transcripts"],
+    "status": "Queued",
+    "cost": "Freemium",
+    "notes": "Fast search across filings and financial tables.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "seeking-alpha",
+    "title": "Seeking Alpha",
+    "type": "Website",
+    "url": "https://seekingalpha.com/",
+    "domains": ["transcripts"],
+    "status": "Queued",
+    "cost": "Freemium",
+    "notes": "Earnings call transcripts and analysis; much of the archive sits behind a subscription.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "motley-fool-transcripts",
+    "title": "The Motley Fool earnings call transcripts",
+    "type": "Website",
+    "url": "https://www.fool.com/earnings-call-transcripts/",
+    "domains": ["transcripts"],
+    "status": "Queued",
+    "cost": "Free",
+    "notes": "Free earnings call transcripts for many large US companies.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "stock-analysis",
+    "title": "Stock Analysis",
+    "type": "Website",
+    "url": "https://stockanalysis.com/",
+    "domains": ["modeling", "transcripts"],
+    "status": "Queued",
+    "cost": "Freemium",
+    "notes": "Multi-year financial statements, ratios and comparisons; useful for quick cross-checks against filings.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "koyfin",
+    "title": "Koyfin",
+    "type": "Website",
+    "url": "https://www.koyfin.com/",
+    "domains": ["modeling"],
+    "status": "Queued",
+    "cost": "Freemium",
+    "notes": "Watchlists, charts and comparable-company views; the free tier covers basic use.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "msft-ir",
+    "title": "Microsoft Investor Relations",
+    "type": "Primary source",
+    "url": "https://www.microsoft.com/en-us/investor",
+    "domains": ["filings", "transcripts", "exec-strategy"],
+    "status": "Queued",
+    "cost": "Free",
+    "notes": "Earnings releases, slides, webcasts and annual reports for the MSFT dossier.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "cat-ir",
+    "title": "Caterpillar Investor Relations",
+    "type": "Primary source",
+    "url": "https://investors.caterpillar.com/",
+    "domains": ["filings", "transcripts", "exec-strategy"],
+    "status": "Queued",
+    "cost": "Free",
+    "notes": "Earnings releases, supplemental financial schedules and presentations for the CAT dossier.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "investor-gov-10k",
+    "title": "Investor.gov: How to Read a 10-K/10-Q",
+    "type": "Course",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read",
+    "domains": ["filings"],
+    "status": "Queued",
+    "cost": "Free",
+    "notes": "SEC investor bulletin walking through the main sections of annual and quarterly reports.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "cfi",
+    "title": "Corporate Finance Institute resources",
+    "type": "Course",
+    "url": "https://corporatefinanceinstitute.com/resources/",
+    "domains": ["modeling"],
+    "status": "Queued",
+    "cost": "Freemium",
+    "notes": "Free primers on three-statement modeling and financial ratios; full courses are paid.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "wall-street-prep",
+    "title": "Wall Street Prep",
+    "type": "Course",
+    "url": "https://www.wallstreetprep.com/",
+    "domains": ["modeling", "exec-strategy"],
+    "status": "Queued",
+    "cost": "Freemium",
+    "notes": "Free knowledge articles on reading financial reports, DCF and the enterprise-to-equity bridge; full courses are paid.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "wall-street-oasis",
+    "title": "Wall Street Oasis",
+    "type": "Website",
+    "url": "https://www.wallstreetoasis.com/",
+    "domains": ["modeling", "exec-strategy"],
+    "status": "Queued",
+    "cost": "Freemium",
+    "notes": "Finance community and guides on valuation and modeling.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "book-financial-shenanigans",
+    "title": "Financial Shenanigans",
+    "type": "Book",
+    "url": null,
+    "author": "Howard M. Schilit, Jeremy Perler and Yoni Engelhart",
+    "domains": ["forensics"],
+    "status": "Queued",
+    "cost": "Paid",
+    "notes": "Catalog of earnings, cash flow and key-metric manipulation techniques; the backbone of the forensic checklist.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "book-fsav",
+    "title": "Financial Statement Analysis & Valuation",
+    "type": "Book",
+    "url": null,
+    "author": "Peter D. Easton, Mary Lea McAnally, Gregory A. Sommers and Xiao-Jun Zhang",
+    "domains": ["modeling", "forensics"],
+    "status": "Queued",
+    "cost": "Paid",
+    "notes": "Textbook covering ratio analysis, forecasting and valuation models.",
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "book-interpretation-fs",
+    "title": "The Interpretation of Financial Statements",
+    "type": "Book",
+    "url": null,
+    "author": "Benjamin Graham and Spencer B. Meredith",
+    "domains": ["filings", "forensics"],
+    "status": "Queued",
+    "cost": "Paid",
+    "notes": "Short classic from 1937 on reading balance sheets and income statements.",
+    "addedOn": "2026-12-07"
+  }
+]
