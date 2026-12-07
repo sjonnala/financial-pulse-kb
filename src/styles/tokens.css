@@ -1,0 +1,87 @@
+/*
+ * Design tokens. This is the only file allowed to contain raw color values;
+ * every other stylesheet references these custom properties.
+ */
+:root {
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-display: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+
+  --content-max: 1200px;
+  --border-width: 1px;
+  --focus-width: 3px;
+  --transition: 140ms ease;
+}
+
+/* Archival Light */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f5f1e8;
+  --color-surface: #fffdf7;
+  --color-surface-raised: #fbf7ee;
+  --color-ink: #1f1c16;
+  --color-ink-muted: #5a5447;
+  --color-border: #d8cfbd;
+  --color-border-strong: #b8ab92;
+  --color-accent: #1f3a5f;
+  --color-accent-ink: #fffdf7;
+  --color-accent-soft: #e3e9f1;
+  --color-investor: #1b5e63;
+  --color-investor-soft: #e2efee;
+  --color-exec: #7a2e2b;
+  --color-exec-soft: #f4e6e3;
+  --color-flag: #8a4b08;
+  --color-flag-soft: #f7ebd9;
+  --color-status-queued: #5a5447;
+  --color-status-progress: #8a4b08;
+  --color-status-distilled: #24613a;
+  --color-focus: #2f6db5;
+  --color-shadow: rgba(31, 28, 22, 0.08);
+}
+
+/* Obsidian Dark */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0d0f13;
+  --color-surface: #151920;
+  --color-surface-raised: #1b2029;
+  --color-ink: #e8e4da;
+  --color-ink-muted: #a7a194;
+  --color-border: #2a313c;
+  --color-border-strong: #3c4553;
+  --color-accent: #9dbbe3;
+  --color-accent-ink: #0d0f13;
+  --color-accent-soft: #1d2a3b;
+  --color-investor: #74c4bf;
+  --color-investor-soft: #142a2b;
+  --color-exec: #e8a196;
+  --color-exec-soft: #2e1b1a;
+  --color-flag: #e4b46a;
+  --color-flag-soft: #2c2214;
+  --color-status-queued: #a7a194;
+  --color-status-progress: #e4b46a;
+  --color-status-distilled: #7fcf98;
+  --color-focus: #8ab4f8;
+  --color-shadow: rgba(0, 0, 0, 0.4);
+}

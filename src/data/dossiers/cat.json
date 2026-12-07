@@ -1,0 +1,61 @@
+{
+  "ticker": "CAT",
+  "name": "Caterpillar Inc.",
+  "status": "placeholder",
+  "plannedFor": "F-102",
+  "archetype": "Capital-intensive cyclical industrial with a captive finance arm",
+  "fiscalYearEnd": "December 31",
+  "secCik": "0000018230",
+  "whyThisCompany": "An asset-heavy, inventory-driven manufacturer sold through dealers. It is the anchor for learning dealer inventory and order backlog, price versus volume decomposition, the working capital cycle, operating leverage across a macro cycle, and the risk carried by Cat Financial.",
+  "focusConcepts": ["price-volume-mix", "backlog-book-to-bill", "dio", "cash-conversion-cycle", "operating-leverage", "captive-finance", "debt-maturity-wall"],
+  "sections": [
+    {
+      "id": "cat-hook",
+      "title": "10-K / 10-Q hook",
+      "status": "planned",
+      "expectedEvidence": ["[V]", "[V2]"],
+      "prompts": [
+        "What does management say about dealer inventory and backlog in the latest filing?",
+        "How did management frame price realization versus volume on the latest earnings call?"
+      ]
+    },
+    {
+      "id": "cat-drivers",
+      "title": "20/80 drivers",
+      "status": "planned",
+      "expectedEvidence": ["[V]", "[Calc]"],
+      "prompts": [
+        "Which segments carry most of the operating profit, and how cyclical is each?",
+        "How much of the latest revenue change came from price, volume and currency?"
+      ]
+    },
+    {
+      "id": "cat-forensics",
+      "title": "Reality check and forensic flags",
+      "status": "planned",
+      "expectedEvidence": ["[V]", "[Calc]"],
+      "prompts": [
+        "Are inventory days and dealer inventory moving ahead of sales?",
+        "How are past-dues, write-offs and funding needs trending in the financial products segment?"
+      ]
+    },
+    {
+      "id": "cat-snapshot",
+      "title": "Historical 3-statement snapshot",
+      "status": "planned",
+      "expectedEvidence": ["[V]", "[Calc]"],
+      "prompts": [
+        "Five fiscal years of sales, operating profit, CFO, capital expenditures, inventory and debt from SEC XBRL company facts."
+      ]
+    },
+    {
+      "id": "cat-simulator",
+      "title": "Bull / base / bear forecast driver simulator",
+      "status": "planned",
+      "expectedEvidence": ["[Est]", "[Calc]"],
+      "prompts": [
+        "Which volume, price and margin assumptions define each point in the cycle?"
+      ]
+    }
+  ]
+}

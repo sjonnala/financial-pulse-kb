@@ -1,0 +1,61 @@
+{
+  "ticker": "MSFT",
+  "name": "Microsoft Corporation",
+  "status": "placeholder",
+  "plannedFor": "F-102",
+  "archetype": "Cloud and AI compounder in a capital spending cycle",
+  "fiscalYearEnd": "June 30",
+  "secCik": "0000789019",
+  "whyThisCompany": "An asset-light, recurring-revenue software business now spending heavily on AI infrastructure. It is the anchor for learning RPO versus unearned revenue, cloud gross margin versus capital intensity, FCF conversion, GAAP versus non-GAAP and SBC, and capital return choices.",
+  "focusConcepts": ["rpo", "deferred-revenue", "gross-margin", "capex-intensity", "free-cash-flow", "sbc", "buybacks-dividends", "segment-mix"],
+  "sections": [
+    {
+      "id": "msft-hook",
+      "title": "10-K / 10-Q hook",
+      "status": "planned",
+      "expectedEvidence": ["[V]", "[V2]"],
+      "prompts": [
+        "What one sentence from the latest 10-K MD&A best explains the year?",
+        "Which question did analysts press hardest on the latest earnings call?"
+      ]
+    },
+    {
+      "id": "msft-drivers",
+      "title": "20/80 drivers",
+      "status": "planned",
+      "expectedEvidence": ["[V]", "[Calc]"],
+      "prompts": [
+        "Which segments produce most of the operating income, and how is that mix shifting?",
+        "How fast is commercial RPO growing against revenue, and what share is due within twelve months?"
+      ]
+    },
+    {
+      "id": "msft-forensics",
+      "title": "Reality check and forensic flags",
+      "status": "planned",
+      "expectedEvidence": ["[V]", "[Calc]"],
+      "prompts": [
+        "How does capital spending, including finance leases, compare with depreciation and with operating cash flow?",
+        "What is free cash flow after stock-based compensation?"
+      ]
+    },
+    {
+      "id": "msft-snapshot",
+      "title": "Historical 3-statement snapshot",
+      "status": "planned",
+      "expectedEvidence": ["[V]", "[Calc]"],
+      "prompts": [
+        "Five fiscal years of revenue, operating income, CFO, capital expenditures and diluted shares from SEC XBRL company facts."
+      ]
+    },
+    {
+      "id": "msft-simulator",
+      "title": "Bull / base / bear forecast driver simulator",
+      "status": "planned",
+      "expectedEvidence": ["[Est]", "[Calc]"],
+      "prompts": [
+        "Which two or three drivers separate the bull and bear cases, and what assumption sits behind each?"
+      ]
+    }
+  ]
+}

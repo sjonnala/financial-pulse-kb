@@ -1,0 +1,196 @@
+[
+  {
+    "id": "pulse-45",
+    "title": "45-Minute 10-K / 10-Q Pulse Method",
+    "summary": "A fixed reading order for a first pass on any annual or quarterly report: start with management's own explanation, test it against the numbers, check what changed in the risks, and only then read the business description.",
+    "timeBudget": "45 minutes",
+    "tags": ["10-K", "10-Q", "reading order", "MD&A", "risk factors"],
+    "steps": [
+      {
+        "id": "pulse-mdna",
+        "title": "MD&A first",
+        "minutes": 15,
+        "where": "10-K Item 7; 10-Q Part I, Item 2",
+        "focus": "Learn how management explains the period before you look at the statements, so you know which story the numbers have to support.",
+        "checks": [
+          "Write down the two or three drivers management credits for revenue and margin change.",
+          "Note every non-GAAP measure management leans on and where it is reconciled.",
+          "Read the liquidity and capital resources section: sources of cash, planned capital expenditures, buybacks and debt.",
+          "Read critical accounting estimates and note which judgments move earnings most.",
+          "Flag vague attributions such as 'mix', 'timing' or 'other' that carry a large share of the change."
+        ]
+      },
+      {
+        "id": "pulse-financials",
+        "title": "Financial statements and footnotes",
+        "minutes": 15,
+        "where": "10-K Item 8; 10-Q Part I, Item 1",
+        "focus": "Test the MD&A story against the three statements and the notes that sit behind them.",
+        "checks": [
+          "Compare cash from operations with net income for the period and the prior year.",
+          "Compute receivables, inventory and payables movement against revenue growth.",
+          "Read the revenue recognition note: performance obligations, remaining performance obligations and contract balances.",
+          "Read the debt note for the maturity schedule, rates and covenants.",
+          "Check the segment note: which segment produces the operating income, and how that mix shifted.",
+          "Scan the stock-based compensation, income tax and commitments and contingencies notes."
+        ]
+      },
+      {
+        "id": "pulse-risk-diff",
+        "title": "Year-over-year risk factor diff",
+        "minutes": 10,
+        "where": "10-K Item 1A; 10-Q Part II, Item 1A (changes only)",
+        "focus": "What management added, removed or reworded is more informative than the boilerplate that stays the same.",
+        "checks": [
+          "Put this year's Item 1A next to last year's, using a redline tool or a text diff.",
+          "List new risk factors and any that moved up the order.",
+          "Note risks that disappeared, and ask whether the exposure really went away.",
+          "Cross-check new risks against Item 3 (legal proceedings) and the contingencies note."
+        ]
+      },
+      {
+        "id": "pulse-business",
+        "title": "Business overview last",
+        "minutes": 5,
+        "where": "10-K Item 1",
+        "focus": "Read the business description with the numbers already in mind, so it reads as context rather than as a pitch.",
+        "checks": [
+          "Name the products or segments that drive most of the revenue and operating income.",
+          "Note customer concentration, key suppliers and competitors named by management.",
+          "Note human capital disclosures and any change in how the company describes its strategy."
+        ]
+      }
+    ],
+    "relatedConcepts": ["cfo-to-net-income", "rpo", "gaap-vs-non-gaap", "segment-mix", "debt-maturity-wall"]
+  },
+  {
+    "id": "forensic-qoe",
+    "title": "Forensic and Quality-of-Earnings Checklist",
+    "summary": "Six tests that separate earnings backed by cash and durable demand from earnings flattered by accruals, adjustments or financing choices.",
+    "timeBudget": "30 to 60 minutes per company",
+    "tags": ["forensics", "quality of earnings", "red flags", "accruals"],
+    "steps": [
+      {
+        "id": "qoe-cash-conversion",
+        "title": "Cash conversion: CFO versus net income",
+        "where": "Cash flow statement; income statement",
+        "focus": "Earnings that do not turn into operating cash over time deserve a reason.",
+        "checks": [
+          "Compute CFO divided by net income for at least three years.",
+          "Separate working capital swings from recurring items in the CFO reconciliation.",
+          "Check whether receivable sales, factoring or supplier finance programs lifted CFO."
+        ]
+      },
+      {
+        "id": "qoe-working-capital",
+        "title": "Working capital pulse: DSO, DIO, DPO",
+        "where": "Balance sheet; income statement; working capital footnotes",
+        "focus": "Days metrics show whether growth is being pulled forward, built into the warehouse or funded by suppliers.",
+        "checks": [
+          "Compute DSO, DIO and DPO for each period and the cash conversion cycle.",
+          "Flag receivables growing faster than revenue, or inventory growing faster than cost of sales.",
+          "Ask whether a rising DPO is a negotiated term change or a stretched payable."
+        ]
+      },
+      {
+        "id": "qoe-non-gaap",
+        "title": "GAAP versus non-GAAP bridge",
+        "where": "Earnings release reconciliation tables; MD&A",
+        "focus": "Adjustments are a choice. Track which items are excluded and whether 'one-time' items recur.",
+        "checks": [
+          "List every adjustment between GAAP and adjusted earnings for several years.",
+          "Mark restructuring, impairment or litigation charges that appear year after year.",
+          "Check whether stock-based compensation is excluded, and size it against adjusted earnings."
+        ]
+      },
+      {
+        "id": "qoe-rpo-deferred",
+        "title": "RPO versus deferred revenue",
+        "where": "Revenue recognition note; balance sheet contract liabilities",
+        "focus": "Remaining performance obligations show contracted future revenue; deferred revenue shows the part already billed or collected.",
+        "checks": [
+          "Track RPO growth against revenue growth and against deferred revenue growth.",
+          "Note the share of RPO expected to be recognized within twelve months.",
+          "Ask whether a gap between RPO and deferred revenue growth reflects billing terms or demand."
+        ]
+      },
+      {
+        "id": "qoe-sbc",
+        "title": "Stock-based compensation and dilution",
+        "where": "Stock compensation note; cash flow statement; equity statement",
+        "focus": "SBC is a real cost paid in shares; buybacks often exist partly to offset it.",
+        "checks": [
+          "Compute SBC as a share of revenue and of operating cash flow.",
+          "Compare diluted share count change with gross buyback spending.",
+          "Compute free cash flow after SBC as a stricter view of owner earnings."
+        ]
+      },
+      {
+        "id": "qoe-debt-wall",
+        "title": "Debt maturity wall and liquidity",
+        "where": "Debt note; liquidity section of MD&A; subsequent events",
+        "focus": "Know when the debt comes due, at what rate it might be refinanced, and what covenants could bite.",
+        "checks": [
+          "Lay out principal due by year from the debt maturity table.",
+          "Compare near-term maturities with cash, undrawn revolver capacity and free cash flow.",
+          "Note variable-rate exposure, covenants and any captive finance arm funding needs."
+        ]
+      }
+    ],
+    "relatedConcepts": ["cfo-to-net-income", "dso", "dio", "dpo", "gaap-vs-non-gaap", "rpo", "deferred-revenue", "sbc", "debt-maturity-wall"]
+  },
+  {
+    "id": "three-statement-forecast",
+    "title": "3-Statement and Forecasting Driver Guide",
+    "summary": "Build a forecast from a small set of drivers, link the statements so cash and the balance sheet stay honest, and frame the result as bull, base and bear cases.",
+    "timeBudget": "2 to 3 hours for a first model",
+    "tags": ["modeling", "forecasting", "scenarios", "driver tree"],
+    "steps": [
+      {
+        "id": "fc-revenue-tree",
+        "title": "Revenue driver tree",
+        "where": "Segment note; MD&A; earnings call",
+        "focus": "Decompose revenue into the few drivers management itself discusses, such as volume, price and mix, or users and revenue per user.",
+        "checks": [
+          "Choose a driver split that matches how the company reports segments.",
+          "Anchor historical driver values in filings before projecting them.",
+          "Keep the tree to the drivers that explain most of the change."
+        ]
+      },
+      {
+        "id": "fc-margin-bridge",
+        "title": "Gross and operating margin bridges",
+        "where": "Income statement; MD&A margin discussion",
+        "focus": "Explain margin change as price, cost, mix and operating leverage rather than projecting a flat percentage.",
+        "checks": [
+          "Bridge last year's operating margin to this year's, item by item.",
+          "Separate fixed and variable cost behavior where the filing allows.",
+          "Note depreciation growth from recent capital spending as a future margin headwind."
+        ]
+      },
+      {
+        "id": "fc-capex-wc",
+        "title": "CapEx and working capital schedules",
+        "where": "Cash flow statement; property and equipment note; balance sheet",
+        "focus": "Cash flow depends on what the business must reinvest, not only on what it earns.",
+        "checks": [
+          "Project capital expenditures against revenue and against depreciation.",
+          "Project receivables, inventory and payables using days metrics.",
+          "Check that the balance sheet balances and cash ties to the cash flow statement."
+        ]
+      },
+      {
+        "id": "fc-scenarios",
+        "title": "Bull, base and bear framing",
+        "where": "Your model; management guidance; consensus where available",
+        "focus": "State each scenario as a few explicit driver assumptions, so you can see what has to be true for each.",
+        "checks": [
+          "Change only the two or three drivers that matter most between scenarios.",
+          "Write the assumption behind each driver value next to it.",
+          "Decide in advance which reported metric would tell you a scenario is playing out."
+        ]
+      }
+    ],
+    "relatedConcepts": ["revenue-growth-mix", "gross-margin", "operating-leverage", "capex-intensity", "cash-conversion-cycle", "roic-vs-wacc"]
+  }
+]
