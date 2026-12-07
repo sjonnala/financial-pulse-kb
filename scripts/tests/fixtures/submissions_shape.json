@@ -1,0 +1,38 @@
+{
+ "_note": "Synthetic: the shape of the submissions index only, for tests. Document names and the zero accession numbers are placeholders.",
+ "cik": "789019",
+ "filings": {
+  "recent": {
+   "form": [
+    "10-Q",
+    "8-K",
+    "10-K",
+    "10-Q"
+   ],
+   "filingDate": [
+    "2026-10-28",
+    "2026-10-28",
+    "2026-07-29",
+    "2026-04-29"
+   ],
+   "reportDate": [
+    "2026-09-30",
+    "2026-10-28",
+    "2026-06-30",
+    "2026-03-31"
+   ],
+   "accessionNumber": [
+    "0001193125-26-436133",
+    "0000000000-00-000000",
+    "0001193125-26-323660",
+    "0000000000-00-000001"
+   ],
+   "primaryDocument": [
+    "msft-20260930.htm",
+    "x.htm",
+    "msft-20260630.htm",
+    "y.htm"
+   ]
+  }
+ }
+}

@@ -91,13 +91,22 @@ describe('App: search and filtering', () => {
     expect(resultCount()).toMatch(new RegExp(`^${distilled} result`));
   });
 
-  it('marks dossiers as placeholders and shows the evidence legend', () => {
+  it('renders live, evidence-tagged dossiers with the legend', () => {
     render(<App />);
     fireEvent.click(tab(/^Dossiers/));
-    expect(screen.getAllByText(/Placeholder, data arrives in F-102/)).toHaveLength(dossiers.length);
+    expect(screen.queryByText(/Placeholder/)).toBeNull();
+    expect(screen.getAllByText(/Figures as of/)).toHaveLength(dossiers.length);
     const legend = screen.getByRole('complementary', { name: 'Evidence tag legend' });
     for (const t of ['[V]', '[V2]', '[Calc]', '[Est]']) {
       expect(within(legend).getByText(t)).toBeTruthy();
+    }
+    for (const d of dossiers) {
+      const card = screen.getByRole('article', { name: new RegExp(`${d.ticker}`) });
+      for (const heading of ['10-K / 10-Q hook', '20/80 drivers', 'Reality check and forensic flags', 'Historical 3-statement snapshot', 'Dual-lens takeaways']) {
+        expect(within(card).getByRole('heading', { level: 4, name: heading })).toBeTruthy();
+      }
+      expect(within(card).getByRole('region', { name: `${d.ticker} forecast driver simulator` })).toBeTruthy();
+      expect(within(card).getByRole('table', { name: new RegExp(`${d.ticker} Fiscal years ended`) })).toBeTruthy();
     }
   });
 

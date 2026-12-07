@@ -43,25 +43,138 @@ export interface Concept {
 
 export type EvidenceTag = '[V]' | '[V2]' | '[Calc]' | '[Est]';
 
-export interface DossierSection {
+export type FactUnit = 'usd_m' | 'usd_b' | 'pct' | 'usd_per_share' | 'shares_m' | 'days' | 'ratio';
+
+/** One reported or derived figure. Every figure names its evidence tag and its source. */
+export interface Fact {
+  id: string;
+  label: string;
+  value: number;
+  unit: FactUnit;
+  period: string;
+  tag: EvidenceTag;
+  /** Id of an entry in the dossier's sources list. */
+  source: string;
+  /** Required for [Calc]: the arithmetic, with its inputs. */
+  formula?: string;
+  note?: string;
+}
+
+export interface DossierSource {
+  id: string;
+  label: string;
+  url: string;
+  tag: EvidenceTag;
+  accession?: string;
+}
+
+export interface DossierHook {
+  headline: string;
+  body: string;
+  facts: Fact[];
+}
+
+export interface DriverItem {
   id: string;
   title: string;
-  status: 'planned' | 'drafted' | 'verified';
-  expectedEvidence: EvidenceTag[];
-  prompts: string[];
+  why: string;
+  facts: Fact[];
+}
+
+export type ForensicSeverity = 'ok' | 'watch' | 'flag';
+
+export interface ForensicFlag {
+  id: string;
+  title: string;
+  severity: ForensicSeverity;
+  finding: string;
+  facts: Fact[];
+}
+
+export interface SnapshotRow {
+  metric: string;
+  unit: FactUnit;
+  values: Array<number | null>;
+  tag: EvidenceTag;
+  source: string;
+  /** Metric key in scripts/fetch_edgar.py, so the row can be re-checked against SEC company facts. */
+  edgarMetric?: string;
+  formula?: string;
+}
+
+export interface SnapshotTable {
+  title: string;
+  periods: string[];
+  rows: SnapshotRow[];
+}
+
+export type ScenarioKey = 'bull' | 'base' | 'bear';
+
+export interface ForecastDrivers {
+  revenueGrowthPct: number;
+  grossMarginPct: number;
+  opexPct: number;
+  capexPct: number;
+}
+
+export interface ScenarioSpec extends ForecastDrivers {
+  rationale: string;
+}
+
+/** Baseline fiscal year actuals in USD millions. */
+export interface ForecastBaseline {
+  revenue: number;
+  grossProfit: number;
+  opex: number;
+  operatingIncome: number;
+  operatingCashFlow: number;
+  depreciation: number;
+  capex: number;
+}
+
+export interface SimulatorSpec {
+  baseYear: string;
+  projectedYear: string;
+  baseline: ForecastBaseline;
+  baselineTag: EvidenceTag;
+  baselineSource: string;
+  baselineNotes: string;
+  scenarios: Record<ScenarioKey, ScenarioSpec>;
+  note: string;
+}
+
+export interface FilingRef {
+  form: string;
+  period: string;
+  accession: string;
+  filed: string;
+  source: string;
 }
 
 export interface Dossier {
   ticker: string;
   name: string;
-  status: 'placeholder' | 'draft' | 'live';
-  plannedFor: string;
+  status: 'draft' | 'live';
+  asOf: string;
   archetype: string;
   fiscalYearEnd: string;
   secCik: string;
   whyThisCompany: string;
   focusConcepts: string[];
-  sections: DossierSection[];
+  latestFilings: FilingRef[];
+  hook: DossierHook;
+  drivers: DriverItem[];
+  forensics: ForensicFlag[];
+  snapshot: {
+    annual: SnapshotTable;
+    quarter: SnapshotTable;
+    balance: SnapshotTable;
+    note: string;
+  };
+  takeaways: { investor: string[]; executive: string[] };
+  simulator: SimulatorSpec;
+  openQuestions: string[];
+  sources: DossierSource[];
 }
 
 export type ResourceDomain = 'filings' | 'transcripts' | 'modeling' | 'forensics' | 'exec-strategy';

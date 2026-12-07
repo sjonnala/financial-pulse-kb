@@ -1,61 +1,1071 @@
 {
   "ticker": "CAT",
   "name": "Caterpillar Inc.",
-  "status": "placeholder",
-  "plannedFor": "F-102",
+  "status": "live",
+  "asOf": "2026-12-07",
   "archetype": "Capital-intensive cyclical industrial with a captive finance arm",
   "fiscalYearEnd": "December 31",
   "secCik": "0000018230",
   "whyThisCompany": "An asset-heavy, inventory-driven manufacturer sold through dealers. It is the anchor for learning dealer inventory and order backlog, price versus volume decomposition, the working capital cycle, operating leverage across a macro cycle, and the risk carried by Cat Financial.",
-  "focusConcepts": ["price-volume-mix", "backlog-book-to-bill", "dio", "cash-conversion-cycle", "operating-leverage", "captive-finance", "debt-maturity-wall"],
-  "sections": [
+  "focusConcepts": [
+    "price-volume-mix",
+    "backlog-book-to-bill",
+    "dio",
+    "cash-conversion-cycle",
+    "operating-leverage",
+    "captive-finance",
+    "debt-maturity-wall"
+  ],
+  "latestFilings": [
     {
-      "id": "cat-hook",
-      "title": "10-K / 10-Q hook",
-      "status": "planned",
-      "expectedEvidence": ["[V]", "[V2]"],
-      "prompts": [
-        "What does management say about dealer inventory and backlog in the latest filing?",
-        "How did management frame price realization versus volume on the latest earnings call?"
+      "form": "10-K",
+      "period": "FY2025 (year ended December 31, 2025)",
+      "accession": "0000018230-26-000008",
+      "filed": "2026-02-13",
+      "source": "cat-10k-fy25"
+    },
+    {
+      "form": "10-Q",
+      "period": "Q3 2026 (quarter ended September 30, 2026)",
+      "accession": "0000018230-26-000057",
+      "filed": "2026-11-04",
+      "source": "cat-10q-q3-26"
+    }
+  ],
+  "hook": {
+    "headline": "After a flat-margin FY2025, Q3 2026 sales rose 17.3% [Calc] to $20.7B [V] and operating margin jumped to 20.4% [V], driven by volume and a return to positive price.",
+    "body": "The FY2025 10-K showed revenue up 4.3% [Calc] but operating income down 14.7% [Calc], as price fell by $0.8B [V] and tariffs cost about $1.7B [V2]. The Q3 2026 10-Q reverses the mix: volume added $2.2B and price $663M [V], and nine-month operating income grew 36.5% [Calc]. The cost sits on the balance sheet: inventory reached $22.2B [V], up 22.5% since December [Calc].",
+    "facts": [
+      {
+        "id": "cat-rev-q3",
+        "label": "Sales and revenues",
+        "value": 20682,
+        "unit": "usd_m",
+        "period": "Q3 2026",
+        "tag": "[V]",
+        "source": "cat-10q-q3-26"
+      },
+      {
+        "id": "cat-rev-growth-q3",
+        "label": "Sales and revenues growth",
+        "value": 17.3,
+        "unit": "pct",
+        "period": "Q3 2026 vs Q3 2025",
+        "tag": "[Calc]",
+        "source": "cat-10q-q3-26",
+        "formula": "20,682 / 17,638 - 1"
+      },
+      {
+        "id": "cat-om-q3",
+        "label": "Operating profit margin",
+        "value": 20.4,
+        "unit": "pct",
+        "period": "Q3 2026",
+        "tag": "[V]",
+        "source": "cat-ir-3q26"
+      },
+      {
+        "id": "cat-rev-fy25",
+        "label": "Sales and revenues",
+        "value": 67589,
+        "unit": "usd_m",
+        "period": "FY2025",
+        "tag": "[V]",
+        "source": "cat-10k-fy25"
+      },
+      {
+        "id": "cat-oi-fy25",
+        "label": "Operating profit",
+        "value": 11151,
+        "unit": "usd_m",
+        "period": "FY2025",
+        "tag": "[V]",
+        "source": "cat-10k-fy25"
+      },
+      {
+        "id": "cat-inv-sep26",
+        "label": "Inventories",
+        "value": 22214,
+        "unit": "usd_m",
+        "period": "September 30, 2026",
+        "tag": "[V]",
+        "source": "cat-10q-q3-26"
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "id": "cat-driver-power",
+      "title": "Power & Energy is now the largest engine",
+      "why": "Power & Energy sales grew 17.7% in Q3 2026 [Calc] and made up 41.1% of the three machine segments' sales and 46.6% of their profit [Calc]. Secondary reporting ties the strength to data center power generation [V2].",
+      "facts": [
+        {
+          "id": "cat-pe-sales",
+          "label": "Power & Energy sales",
+          "value": 8784,
+          "unit": "usd_m",
+          "period": "Q3 2026",
+          "tag": "[V2]",
+          "source": "finviz-cat-3q26"
+        },
+        {
+          "id": "cat-pe-growth",
+          "label": "Power & Energy sales growth",
+          "value": 17.7,
+          "unit": "pct",
+          "period": "Q3 2026 vs Q3 2025",
+          "tag": "[Calc]",
+          "source": "finviz-cat-3q26",
+          "formula": "8,784 / 7,463 - 1"
+        },
+        {
+          "id": "cat-pe-share",
+          "label": "Share of the three machine segments' sales",
+          "value": 41.1,
+          "unit": "pct",
+          "period": "Q3 2026",
+          "tag": "[Calc]",
+          "source": "finviz-cat-3q26",
+          "formula": "8,784 / (7,983 + 4,615 + 8,784)"
+        },
+        {
+          "id": "cat-pe-profit",
+          "label": "Power & Energy segment profit",
+          "value": 2143,
+          "unit": "usd_m",
+          "period": "Q3 2026",
+          "tag": "[V2]",
+          "source": "finviz-cat-3q26"
+        },
+        {
+          "id": "cat-powergen-25",
+          "label": "Power generation sales",
+          "value": 10,
+          "unit": "usd_b",
+          "period": "FY2025",
+          "tag": "[V2]",
+          "source": "cat-call-4q25",
+          "note": "Described on the call as above $10B, up more than 30%."
+        }
       ]
     },
     {
-      "id": "cat-drivers",
-      "title": "20/80 drivers",
-      "status": "planned",
-      "expectedEvidence": ["[V]", "[Calc]"],
-      "prompts": [
-        "Which segments carry most of the operating profit, and how cyclical is each?",
-        "How much of the latest revenue change came from price, volume and currency?"
+      "id": "cat-driver-price",
+      "title": "Price versus volume flipped in 2026",
+      "why": "In FY2025 volume added $3.4B but price took away $0.8B [V]. In Q3 2026 both moved in the company's favor: volume added $2.2B and price $663M [V].",
+      "facts": [
+        {
+          "id": "cat-vol-fy25",
+          "label": "Sales volume effect",
+          "value": 3.4,
+          "unit": "usd_b",
+          "period": "FY2025",
+          "tag": "[V]",
+          "source": "cat-ir-4q25"
+        },
+        {
+          "id": "cat-price-fy25",
+          "label": "Price realization effect",
+          "value": -0.8,
+          "unit": "usd_b",
+          "period": "FY2025",
+          "tag": "[V]",
+          "source": "cat-ir-4q25"
+        },
+        {
+          "id": "cat-vol-q3",
+          "label": "Sales volume effect",
+          "value": 2.2,
+          "unit": "usd_b",
+          "period": "Q3 2026",
+          "tag": "[V]",
+          "source": "cat-ir-3q26"
+        },
+        {
+          "id": "cat-price-q3",
+          "label": "Price realization effect",
+          "value": 663,
+          "unit": "usd_m",
+          "period": "Q3 2026",
+          "tag": "[V]",
+          "source": "cat-ir-3q26"
+        }
       ]
     },
     {
-      "id": "cat-forensics",
-      "title": "Reality check and forensic flags",
-      "status": "planned",
-      "expectedEvidence": ["[V]", "[Calc]"],
-      "prompts": [
-        "Are inventory days and dealer inventory moving ahead of sales?",
-        "How are past-dues, write-offs and funding needs trending in the financial products segment?"
+      "id": "cat-driver-leverage",
+      "title": "Operating leverage on the upswing",
+      "why": "Nine-month revenue grew 21.0% while operating profit grew 36.5% [Calc]; each added dollar of revenue carried 30.5 cents of operating profit [Calc].",
+      "facts": [
+        {
+          "id": "cat-rev-9m",
+          "label": "Sales and revenues",
+          "value": 58640,
+          "unit": "usd_m",
+          "period": "Nine months 2026",
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "id": "cat-oi-9m",
+          "label": "Operating profit",
+          "value": 11594,
+          "unit": "usd_m",
+          "period": "Nine months 2026",
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "id": "cat-incr-margin",
+          "label": "Incremental operating margin",
+          "value": 30.5,
+          "unit": "pct",
+          "period": "Nine months 2026 vs 2025",
+          "tag": "[Calc]",
+          "source": "cat-10q-q3-26",
+          "formula": "(11,594 - 8,491) / (58,640 - 48,456)"
+        },
+        {
+          "id": "cat-om-fy25",
+          "label": "Operating profit margin",
+          "value": 16.5,
+          "unit": "pct",
+          "period": "FY2025",
+          "tag": "[Calc]",
+          "source": "cat-10k-fy25",
+          "formula": "11,151 / 67,589"
+        },
+        {
+          "id": "cat-om-fy24",
+          "label": "Operating profit margin",
+          "value": 20.2,
+          "unit": "pct",
+          "period": "FY2024",
+          "tag": "[Calc]",
+          "source": "cat-10k-fy25",
+          "formula": "13,072 / 64,809"
+        }
       ]
     },
     {
-      "id": "cat-snapshot",
-      "title": "Historical 3-statement snapshot",
-      "status": "planned",
-      "expectedEvidence": ["[V]", "[Calc]"],
-      "prompts": [
-        "Five fiscal years of sales, operating profit, CFO, capital expenditures, inventory and debt from SEC XBRL company facts."
+      "id": "cat-driver-return",
+      "title": "Shareholder returns run close to operating cash flow",
+      "why": "Buybacks and dividends took 93.4% of nine-month 2026 operating cash flow [Calc], up from 84.6% a year earlier [Calc].",
+      "facts": [
+        {
+          "id": "cat-bb-9m",
+          "label": "Common stock repurchased",
+          "value": 7745,
+          "unit": "usd_m",
+          "period": "Nine months 2026",
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "id": "cat-div-9m",
+          "label": "Dividends paid",
+          "value": 2148,
+          "unit": "usd_m",
+          "period": "Nine months 2026",
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "id": "cat-cfo-9m",
+          "label": "Cash from operations",
+          "value": 10593,
+          "unit": "usd_m",
+          "period": "Nine months 2026",
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "id": "cat-return-cfo",
+          "label": "Buybacks plus dividends / cash from operations",
+          "value": 93.4,
+          "unit": "pct",
+          "period": "Nine months 2026",
+          "tag": "[Calc]",
+          "source": "cat-10q-q3-26",
+          "formula": "(7,745 + 2,148) / 10,593"
+        }
+      ]
+    }
+  ],
+  "forensics": [
+    {
+      "id": "cat-flag-dealer",
+      "title": "Dealer inventory: is the volume real demand or channel fill?",
+      "severity": "watch",
+      "finding": "Dealers cut inventory by about $0.5B in FY2025, and management expected a build of more than $1B in Q1 2026 [V2]. The Q3 2026 release says dealer inventory changes contributed to volume in Construction Industries in Latin America and Asia/Pacific and in Resource Industries [V2]. The dealer inventory dollar change for Q3 2026 was not pulled here, so treat part of the volume gain as possible restocking until it is.",
+      "facts": [
+        {
+          "id": "cat-dealer-fy25",
+          "label": "Dealer inventory change",
+          "value": -0.5,
+          "unit": "usd_b",
+          "period": "FY2025",
+          "tag": "[V2]",
+          "source": "cat-call-4q25",
+          "note": "Approximate, as stated on the call."
+        },
+        {
+          "id": "cat-dealer-q1-26",
+          "label": "Expected dealer inventory build",
+          "value": 1,
+          "unit": "usd_b",
+          "period": "Q1 2026 outlook",
+          "tag": "[V2]",
+          "source": "cat-call-4q25",
+          "note": "Stated as more than $1B; an outlook, not a result."
+        },
+        {
+          "id": "cat-vol-q3-flag",
+          "label": "Sales volume effect",
+          "value": 2.2,
+          "unit": "usd_b",
+          "period": "Q3 2026",
+          "tag": "[V]",
+          "source": "cat-ir-3q26"
+        }
       ]
     },
     {
-      "id": "cat-simulator",
-      "title": "Bull / base / bear forecast driver simulator",
-      "status": "planned",
-      "expectedEvidence": ["[Est]", "[Calc]"],
-      "prompts": [
-        "Which volume, price and margin assumptions define each point in the cycle?"
+      "id": "cat-flag-backlog",
+      "title": "Backlog has grown faster than the company can ship",
+      "severity": "watch",
+      "finding": "Backlog was reported at $51B at the end of 2025 [V2] and about $78B in Q3 2026 [V2]. The 10-Q discloses a $49.4B remaining performance obligation, about one-third due within twelve months [V]. Backlog and RPO measure different things, so the gap needs the 10-Q definitions before any book-to-bill math.",
+      "facts": [
+        {
+          "id": "cat-backlog-ye25",
+          "label": "Backlog",
+          "value": 51,
+          "unit": "usd_b",
+          "period": "December 31, 2025",
+          "tag": "[V2]",
+          "source": "cat-call-4q25"
+        },
+        {
+          "id": "cat-backlog-q3",
+          "label": "Backlog",
+          "value": 78,
+          "unit": "usd_b",
+          "period": "Q3 2026",
+          "tag": "[V2]",
+          "source": "utilitydive-cat-3q26",
+          "note": "Reported as nearly double a year earlier."
+        },
+        {
+          "id": "cat-rpo-q3",
+          "label": "Remaining performance obligation",
+          "value": 49.4,
+          "unit": "usd_b",
+          "period": "September 30, 2026",
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "id": "cat-backlog-to-rev",
+          "label": "Backlog / FY2025 sales and revenues",
+          "value": 1.15,
+          "unit": "ratio",
+          "period": "Q3 2026",
+          "tag": "[Calc]",
+          "source": "utilitydive-cat-3q26",
+          "formula": "78,000 / 67,589"
+        }
       ]
+    },
+    {
+      "id": "cat-flag-wc",
+      "title": "Working capital: inventory days are climbing again",
+      "severity": "flag",
+      "finding": "Days inventory outstanding were 147.9 in FY2025 [Calc] and about 162.1 on a nine-month 2026 basis [Calc]. Inventory grew 22.5% since December [Calc] while nine-month revenue grew 21.0% [Calc]. Receivable days use trade receivables only; Cat Financial's finance receivables are excluded.",
+      "facts": [
+        {
+          "id": "cat-dio-fy25",
+          "label": "Days inventory outstanding",
+          "value": 147.9,
+          "unit": "days",
+          "period": "FY2025",
+          "tag": "[Calc]",
+          "source": "cat-10k-fy25",
+          "formula": "Inventories 18,135 / cost of goods sold 44,752 x 365"
+        },
+        {
+          "id": "cat-dso-fy25",
+          "label": "Days sales outstanding (trade)",
+          "value": 59.0,
+          "unit": "days",
+          "period": "FY2025",
+          "tag": "[Calc]",
+          "source": "cat-10k-fy25",
+          "formula": "Trade receivables 10,920 / sales and revenues 67,589 x 365"
+        },
+        {
+          "id": "cat-dpo-fy25",
+          "label": "Days payables outstanding",
+          "value": 73.1,
+          "unit": "days",
+          "period": "FY2025",
+          "tag": "[Calc]",
+          "source": "cat-10k-fy25",
+          "formula": "Accounts payable 8,968 / cost of goods sold 44,752 x 365"
+        },
+        {
+          "id": "cat-ccc-fy25",
+          "label": "Cash conversion cycle",
+          "value": 133.8,
+          "unit": "days",
+          "period": "FY2025",
+          "tag": "[Calc]",
+          "source": "cat-10k-fy25",
+          "formula": "DSO + DIO - DPO"
+        },
+        {
+          "id": "cat-ccc-fy24",
+          "label": "Cash conversion cycle",
+          "value": 135.4,
+          "unit": "days",
+          "period": "FY2024",
+          "tag": "[Calc]",
+          "source": "cat-10k-fy25",
+          "formula": "DSO 52.3 + DIO 152.8 - DPO 69.7"
+        },
+        {
+          "id": "cat-dio-9m26",
+          "label": "Days inventory outstanding",
+          "value": 162.1,
+          "unit": "days",
+          "period": "Nine months 2026",
+          "tag": "[Calc]",
+          "source": "cat-10q-q3-26",
+          "formula": "Inventories 22,214 / nine-month cost of goods sold 37,419 x 273"
+        },
+        {
+          "id": "cat-ccc-9m26",
+          "label": "Cash conversion cycle",
+          "value": 147.6,
+          "unit": "days",
+          "period": "Nine months 2026",
+          "tag": "[Calc]",
+          "source": "cat-10q-q3-26",
+          "formula": "DSO 62.6 + DIO 162.1 - DPO 77.1, using 273 days"
+        }
+      ]
+    },
+    {
+      "id": "cat-flag-finance",
+      "title": "Cat Financial carries most of the debt",
+      "severity": "watch",
+      "finding": "Financial Products debt was $34.6B at September 30, 2026 [Calc], against $10.6B of long-term debt for the machinery business [V]. Credit quality improved: past dues were 1.31% against 1.47% a year earlier [V2]. Read the two balance sheets separately before judging leverage.",
+      "facts": [
+        {
+          "id": "cat-fp-debt",
+          "label": "Financial Products debt (short-term, current and long-term)",
+          "value": 34551,
+          "unit": "usd_m",
+          "period": "September 30, 2026",
+          "tag": "[Calc]",
+          "source": "cat-10q-q3-26",
+          "formula": "4,855 + 8,144 + 21,552"
+        },
+        {
+          "id": "cat-met-ltd",
+          "label": "Machinery, Energy & Transportation long-term debt due after one year",
+          "value": 10614,
+          "unit": "usd_m",
+          "period": "September 30, 2026",
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "id": "cat-fin-rec",
+          "label": "Finance receivables, current and long-term",
+          "value": 25453,
+          "unit": "usd_m",
+          "period": "September 30, 2026",
+          "tag": "[Calc]",
+          "source": "cat-10q-q3-26",
+          "formula": "11,051 + 14,402"
+        },
+        {
+          "id": "cat-past-dues",
+          "label": "Cat Financial past dues",
+          "value": 1.31,
+          "unit": "pct",
+          "period": "Q3 2026",
+          "tag": "[V2]",
+          "source": "finviz-cat-3q26"
+        },
+        {
+          "id": "cat-fp-interest",
+          "label": "Financial Products interest expense",
+          "value": 1359,
+          "unit": "usd_m",
+          "period": "FY2025",
+          "tag": "[V]",
+          "source": "cat-10k-fy25"
+        }
+      ]
+    },
+    {
+      "id": "cat-flag-tariffs",
+      "title": "Tariffs are a large, moving cost",
+      "severity": "watch",
+      "finding": "Management put the net tariff cost at about $1.7B for 2025 [V2], about 15.2% of FY2025 operating profit [Calc], and expected about $2.6B in 2026 [V2]. Q3 2026 operating profit included $128M of tariff recoveries [V2], a one-off that flatters the quarter.",
+      "facts": [
+        {
+          "id": "cat-tariff-25",
+          "label": "Net tariff cost",
+          "value": 1.7,
+          "unit": "usd_b",
+          "period": "FY2025",
+          "tag": "[V2]",
+          "source": "cat-call-4q25"
+        },
+        {
+          "id": "cat-tariff-share",
+          "label": "Net tariff cost / operating profit",
+          "value": 15.2,
+          "unit": "pct",
+          "period": "FY2025",
+          "tag": "[Calc]",
+          "source": "cat-call-4q25",
+          "formula": "1,700 / 11,151"
+        },
+        {
+          "id": "cat-tariff-26",
+          "label": "Expected net tariff cost",
+          "value": 2.6,
+          "unit": "usd_b",
+          "period": "FY2026 outlook",
+          "tag": "[V2]",
+          "source": "cat-call-4q25"
+        },
+        {
+          "id": "cat-tariff-recovery",
+          "label": "Tariff recoveries in operating profit",
+          "value": 128,
+          "unit": "usd_m",
+          "period": "Q3 2026",
+          "tag": "[V2]",
+          "source": "finviz-cat-3q26"
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "annual": {
+      "title": "Fiscal years ended December 31 (USD millions unless noted)",
+      "periods": [
+        "FY2021",
+        "FY2022",
+        "FY2023",
+        "FY2024",
+        "FY2025"
+      ],
+      "rows": [
+        {
+          "metric": "Sales and revenues",
+          "unit": "usd_m",
+          "values": [
+            50971,
+            59427,
+            67060,
+            64809,
+            67589
+          ],
+          "tag": "[V]",
+          "source": "cat-xbrl",
+          "edgarMetric": "revenue"
+        },
+        {
+          "metric": "Cost of goods sold",
+          "unit": "usd_m",
+          "values": [
+            35513,
+            41350,
+            42767,
+            40199,
+            44752
+          ],
+          "tag": "[V]",
+          "source": "cat-xbrl",
+          "edgarMetric": "costOfRevenue"
+        },
+        {
+          "metric": "Gross profit",
+          "unit": "usd_m",
+          "values": [
+            15458,
+            18077,
+            24293,
+            24610,
+            22837
+          ],
+          "tag": "[Calc]",
+          "source": "cat-xbrl",
+          "formula": "Sales and revenues - cost of goods sold"
+        },
+        {
+          "metric": "Operating profit",
+          "unit": "usd_m",
+          "values": [
+            6878,
+            7904,
+            12966,
+            13072,
+            11151
+          ],
+          "tag": "[V]",
+          "source": "cat-xbrl",
+          "edgarMetric": "operatingIncome"
+        },
+        {
+          "metric": "Profit, including noncontrolling interests",
+          "unit": "usd_m",
+          "values": [
+            6493,
+            6704,
+            10332,
+            10788,
+            8882
+          ],
+          "tag": "[V]",
+          "source": "cat-xbrl",
+          "edgarMetric": "profitIncludingNoncontrolling"
+        },
+        {
+          "metric": "Diluted EPS (USD)",
+          "unit": "usd_per_share",
+          "values": [
+            11.83,
+            12.64,
+            20.12,
+            22.05,
+            18.81
+          ],
+          "tag": "[V]",
+          "source": "cat-xbrl",
+          "edgarMetric": "epsDiluted"
+        },
+        {
+          "metric": "Cash from operations",
+          "unit": "usd_m",
+          "values": [
+            7198,
+            7766,
+            12885,
+            12035,
+            11739
+          ],
+          "tag": "[V]",
+          "source": "cat-xbrl",
+          "edgarMetric": "operatingCashFlow"
+        },
+        {
+          "metric": "Capital expenditures, including equipment leased to others",
+          "unit": "usd_m",
+          "values": [
+            null,
+            null,
+            null,
+            3215,
+            4286
+          ],
+          "tag": "[Calc]",
+          "source": "cat-10k-fy25",
+          "formula": "Capital expenditures excluding leased equipment + expenditures for equipment leased to others"
+        },
+        {
+          "metric": "Common stock repurchased",
+          "unit": "usd_m",
+          "values": [
+            2668,
+            4230,
+            4975,
+            7697,
+            5190
+          ],
+          "tag": "[V]",
+          "source": "cat-xbrl",
+          "edgarMetric": "buybacks"
+        },
+        {
+          "metric": "Dividends paid",
+          "unit": "usd_m",
+          "values": [
+            2332,
+            2440,
+            2563,
+            2646,
+            2749
+          ],
+          "tag": "[V]",
+          "source": "cat-xbrl",
+          "edgarMetric": "dividendsPaid"
+        },
+        {
+          "metric": "Operating margin (%)",
+          "unit": "pct",
+          "values": [
+            13.5,
+            13.3,
+            19.3,
+            20.2,
+            16.5
+          ],
+          "tag": "[Calc]",
+          "source": "cat-xbrl",
+          "formula": "Operating profit / sales and revenues"
+        },
+        {
+          "metric": "Gross margin (%)",
+          "unit": "pct",
+          "values": [
+            30.3,
+            30.4,
+            36.2,
+            38.0,
+            33.8
+          ],
+          "tag": "[Calc]",
+          "source": "cat-xbrl",
+          "formula": "Gross profit / sales and revenues"
+        }
+      ]
+    },
+    "quarter": {
+      "title": "Latest 10-Q: third quarter and nine months (USD millions unless noted)",
+      "periods": [
+        "Q3 2025",
+        "Q3 2026",
+        "9M 2025",
+        "9M 2026"
+      ],
+      "rows": [
+        {
+          "metric": "Sales and revenues",
+          "unit": "usd_m",
+          "values": [
+            17638,
+            20682,
+            48456,
+            58640
+          ],
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "metric": "Cost of goods sold",
+          "unit": "usd_m",
+          "values": [
+            11673,
+            13332,
+            31445,
+            37419
+          ],
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "metric": "Operating profit",
+          "unit": "usd_m",
+          "values": [
+            3052,
+            4214,
+            8491,
+            11594
+          ],
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "metric": "Profit attributable to common shareholders",
+          "unit": "usd_m",
+          "values": [
+            2300,
+            3287,
+            null,
+            9429
+          ],
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "metric": "Diluted EPS (USD)",
+          "unit": "usd_per_share",
+          "values": [
+            4.88,
+            7.13,
+            null,
+            null
+          ],
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "metric": "Cash from operations",
+          "unit": "usd_m",
+          "values": [
+            null,
+            null,
+            8148,
+            10593
+          ],
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "metric": "Capital expenditures, including equipment leased to others",
+          "unit": "usd_m",
+          "values": [
+            null,
+            null,
+            2944,
+            3226
+          ],
+          "tag": "[Calc]",
+          "source": "cat-10q-q3-26",
+          "formula": "Capital expenditures excluding leased equipment + expenditures for equipment leased to others"
+        },
+        {
+          "metric": "Gross margin (%)",
+          "unit": "pct",
+          "values": [
+            33.8,
+            35.5,
+            35.1,
+            36.2
+          ],
+          "tag": "[Calc]",
+          "source": "cat-10q-q3-26",
+          "formula": "(Sales and revenues - cost of goods sold) / sales and revenues"
+        }
+      ]
+    },
+    "balance": {
+      "title": "Balance sheet (USD millions)",
+      "periods": [
+        "Dec 31, 2024",
+        "Dec 31, 2025",
+        "Sept 30, 2026"
+      ],
+      "rows": [
+        {
+          "metric": "Cash and cash equivalents",
+          "unit": "usd_m",
+          "values": [
+            6889,
+            9980,
+            7929
+          ],
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "metric": "Receivables, trade and other",
+          "unit": "usd_m",
+          "values": [
+            9282,
+            10920,
+            13440
+          ],
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "metric": "Inventories",
+          "unit": "usd_m",
+          "values": [
+            16827,
+            18135,
+            22214
+          ],
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "metric": "Accounts payable",
+          "unit": "usd_m",
+          "values": [
+            7675,
+            8968,
+            10573
+          ],
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "metric": "Finance receivables, current and long-term",
+          "unit": "usd_m",
+          "values": [
+            null,
+            24921,
+            25453
+          ],
+          "tag": "[Calc]",
+          "source": "cat-10q-q3-26",
+          "formula": "Receivables, finance (current) + long-term receivables, finance"
+        },
+        {
+          "metric": "Total assets",
+          "unit": "usd_m",
+          "values": [
+            87764,
+            98585,
+            106843
+          ],
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "metric": "Total liabilities",
+          "unit": "usd_m",
+          "values": [
+            68270,
+            77267,
+            85361
+          ],
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "metric": "Total shareholders' equity",
+          "unit": "usd_m",
+          "values": [
+            19494,
+            21318,
+            21482
+          ],
+          "tag": "[V]",
+          "source": "cat-10q-q3-26"
+        },
+        {
+          "metric": "Financial Products debt",
+          "unit": "usd_m",
+          "values": [
+            null,
+            32617,
+            34551
+          ],
+          "tag": "[Calc]",
+          "source": "cat-10q-q3-26",
+          "formula": "Short-term borrowings + long-term debt due within one year + long-term debt due after one year"
+        }
+      ]
+    },
+    "note": "Annual rows that name an EDGAR metric are re-checked against SEC company facts by scripts/fetch_edgar.py --verify-dossier. Caterpillar tags consolidated profit as ProfitLoss; profit attributable to common shareholders comes from the statements. Blank cells were not pulled."
+  },
+  "takeaways": {
+    "investor": [
+      "The 2026 rebound is real in the income statement: Q3 2026 operating margin of 20.4% [V] against 17.3% [V] a year earlier. The cash cost is inventory, up 22.5% since December [Calc].",
+      "Separate dealer restocking from end demand before extrapolating volume: dealer inventory moves can swing a quarter by more than $1B [V2].",
+      "Value the machinery business and Cat Financial separately; most of the consolidated debt funds finance receivables, not factories."
+    ],
+    "executive": [
+      "Price is the cleanest lever: a $0.8B price headwind [V] helped turn a revenue gain into an operating profit decline in FY2025, and $663M of price [V] helped lift Q3 2026.",
+      "Working capital discipline is the lever under management control: each 10 days of inventory at the FY2025 cost base ties up about $1.2B [Calc].",
+      "Power & Energy capacity, not demand, is the constraint the board will ask about while backlog keeps climbing."
+    ]
+  },
+  "simulator": {
+    "baseYear": "FY2025",
+    "projectedYear": "FY2026",
+    "baseline": {
+      "revenue": 67589,
+      "grossProfit": 22837,
+      "opex": 11686,
+      "operatingIncome": 11151,
+      "operatingCashFlow": 11739,
+      "depreciation": 2262,
+      "capex": 4286
+    },
+    "baselineTag": "[V]",
+    "baselineSource": "cat-10k-fy25",
+    "baselineNotes": "Operating costs are gross profit minus operating profit, so they include SG&A, R&D, Financial Products interest expense and other operating items. Capital spending includes equipment leased to others.",
+    "scenarios": {
+      "bull": {
+        "revenueGrowthPct": 20,
+        "grossMarginPct": 36.5,
+        "opexPct": 16,
+        "capexPct": 6,
+        "rationale": "[Est] The nine-month pace holds through Q4. Nine months 2026 actuals: revenue growth 21.0%, gross margin 36.2% [Calc]."
+      },
+      "base": {
+        "revenueGrowthPct": 16,
+        "grossMarginPct": 35.5,
+        "opexPct": 16.5,
+        "capexPct": 6,
+        "rationale": "[Est] Q4 slows as dealer restocking fades; operating costs stay near the nine-month level of 16.4% of revenue [Calc]."
+      },
+      "bear": {
+        "revenueGrowthPct": 10,
+        "grossMarginPct": 33.5,
+        "opexPct": 17.5,
+        "capexPct": 6.5,
+        "rationale": "[Est] Dealers cut inventory in Q4 and tariff costs rise as guided, while Power & Energy capacity spending continues."
+      }
+    },
+    "note": "[Est] Scenario drivers are illustrative assumptions, not guidance or consensus. No consensus estimates were sourced, so sensitivity is measured against FY2025 actuals and the base case."
+  },
+  "openQuestions": [
+    "Dealer inventory change in dollars for Q3 2026 was not pulled from the release or call.",
+    "Backlog figures come from the call transcript and press coverage [V2]; the 10-Q discloses RPO, which is defined differently.",
+    "Segment results for Q3 2026 come from a mirror of the company release [V2]; confirm against the 10-Q segment note.",
+    "Nine-month 2025 profit attributable and diluted EPS were not pulled."
+  ],
+  "sources": [
+    {
+      "id": "cat-10k-fy25",
+      "label": "Caterpillar Form 10-K, year ended December 31, 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/",
+      "tag": "[V]",
+      "accession": "0000018230-26-000008"
+    },
+    {
+      "id": "cat-10q-q3-26",
+      "label": "Caterpillar Form 10-Q, quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000018230/000001823026000057/cat-20260930.htm",
+      "tag": "[V]",
+      "accession": "0000018230-26-000057"
+    },
+    {
+      "id": "cat-xbrl",
+      "label": "SEC XBRL company facts for CIK 0000018230",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000018230.json",
+      "tag": "[V]"
+    },
+    {
+      "id": "cat-ir-3q26",
+      "label": "Caterpillar press release: third-quarter 2026 results",
+      "url": "https://www.caterpillar.com/en/news/corporate-press-releases/h/3q26-results-caterpillar-inc.html",
+      "tag": "[V]"
+    },
+    {
+      "id": "cat-ir-4q25",
+      "label": "Caterpillar press release: fourth-quarter and full-year 2025 results",
+      "url": "https://www.caterpillar.com/en/news/corporate-press-releases/h/4q25-results-caterpillar-inc.html",
+      "tag": "[V]"
+    },
+    {
+      "id": "cat-call-4q25",
+      "label": "Caterpillar Q4 2025 earnings call transcript",
+      "url": "https://s25.q4cdn.com/358376879/files/doc_financials/2025/q4/updated/4Q-2025-Caterpillar-Inc-Earnings-Conference-Call_Transcript.pdf",
+      "tag": "[V2]"
+    },
+    {
+      "id": "finviz-cat-3q26",
+      "label": "Mirror of the Q3 2026 results release (secondary)",
+      "url": "https://finviz.com/news/411167/caterpillar-reports-third-quarter-2026-results",
+      "tag": "[V2]"
+    },
+    {
+      "id": "utilitydive-cat-3q26",
+      "label": "Utility Dive on Caterpillar's Q3 2026 results (secondary)",
+      "url": "https://www.utilitydive.com/news/caterpillar-posts-highest-sales-quarter-ever-data-centers-q3-2026/873586/",
+      "tag": "[V2]"
     }
   ]
 }

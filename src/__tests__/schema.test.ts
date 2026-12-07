@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { concepts, conceptById, dossiers, playbooks, resources } from '../lib/data';
+import type { Dossier, Fact } from '../types';
 
 const CATEGORIES = [
   'Revenue & Backlog',
@@ -73,31 +74,128 @@ describe('concepts.json', () => {
 });
 
 describe('dossiers', () => {
-  it('scaffolds MSFT and CAT as clearly marked placeholders for F-102', () => {
+  const TAGGED = /\[(V|V2|Calc|Est)\]/;
+  const UNITS = ['usd_m', 'usd_b', 'pct', 'usd_per_share', 'shares_m', 'days', 'ratio'];
+  const allFacts = (d: Dossier): Fact[] => [
+    ...d.hook.facts,
+    ...d.drivers.flatMap((x) => x.facts),
+    ...d.forensics.flatMap((x) => x.facts),
+  ];
+  const narrative = (d: Dossier): string[] => [
+    d.hook.headline,
+    d.hook.body,
+    ...d.drivers.map((x) => x.why),
+    ...d.forensics.map((x) => x.finding),
+    ...d.takeaways.investor,
+    ...d.takeaways.executive,
+    ...Object.values(d.simulator.scenarios).map((s) => s.rationale),
+    d.simulator.note,
+  ];
+  // Labels that contain digits but are not figures: form names, fiscal periods, years and the 20/80 rule.
+  const stripLabels = (s: string) =>
+    s.replace(/\b(10-K|10-Q|8-K|FY\d{2,4}|Q[1-4]|9M|20\/80|(19|20)\d{2})\b/g, '').replace(/\[(V|V2|Calc|Est)\]/g, '');
+
+  it('ships live MSFT and CAT dossiers with filings and CIKs', () => {
     expect(dossiers.map((d) => d.ticker)).toEqual(['CAT', 'MSFT']);
+    const cik = { MSFT: '0000789019', CAT: '0000018230' } as Record<string, string>;
     for (const d of dossiers) {
-      expect(d.status).toBe('placeholder');
-      expect(d.plannedFor).toBe('F-102');
-      expect(d.secCik).toMatch(/^\d{10}$/);
+      expect(d.status).toBe('live');
+      expect(d.secCik).toBe(cik[d.ticker]);
+      expect(d.asOf).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(d.latestFilings.map((f) => f.form)).toEqual(['10-K', '10-Q']);
+      for (const f of d.latestFilings) {
+        expect(f.accession).toMatch(/^\d{10}-\d{2}-\d{6}$/);
+        expect(f.filed).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      }
       d.focusConcepts.forEach((id) => expect(conceptById.has(id), id).toBe(true));
     }
   });
 
-  it('uses only the four evidence tags and keeps sections planned', () => {
+  it('has every required section filled in', () => {
     for (const d of dossiers) {
-      expect(allUnique(d.sections.map((s) => s.id))).toBe(true);
-      for (const s of d.sections) {
-        expect(s.status).toBe('planned');
-        expect(s.expectedEvidence.length).toBeGreaterThan(0);
-        s.expectedEvidence.forEach((e) => expect(EVIDENCE).toContain(e));
+      expect(nonEmpty(d.hook.headline) && nonEmpty(d.hook.body)).toBe(true);
+      expect(d.hook.facts.length).toBeGreaterThan(2);
+      expect(d.drivers.length).toBeGreaterThanOrEqual(3);
+      expect(d.forensics.length).toBeGreaterThanOrEqual(3);
+      expect(d.takeaways.investor.length).toBeGreaterThan(0);
+      expect(d.takeaways.executive.length).toBeGreaterThan(0);
+      for (const t of [d.snapshot.annual, d.snapshot.quarter, d.snapshot.balance]) {
+        expect(t.rows.length).toBeGreaterThan(3);
+        t.rows.forEach((r) => expect(r.values, `${d.ticker} ${r.metric}`).toHaveLength(t.periods.length));
+      }
+      expect(d.snapshot.annual.periods).toHaveLength(5);
+      expect(Object.keys(d.simulator.scenarios).sort()).toEqual(['base', 'bear', 'bull']);
+    }
+  });
+
+  it('tags every figure with evidence and a known source', () => {
+    for (const d of dossiers) {
+      const sourceIds = new Set(d.sources.map((s) => s.id));
+      expect(allUnique(d.sources.map((s) => s.id))).toBe(true);
+      d.sources.forEach((s) => {
+        expect(s.url).toMatch(/^https:\/\/[^\s]+$/);
+        expect(EVIDENCE).toContain(s.tag);
+      });
+      const facts = allFacts(d);
+      expect(allUnique(facts.map((f) => f.id))).toBe(true);
+      for (const f of facts) {
+        expect(EVIDENCE, f.id).toContain(f.tag);
+        expect(UNITS, f.id).toContain(f.unit);
+        expect(sourceIds.has(f.source), `${f.id} source ${f.source}`).toBe(true);
+        expect(Number.isFinite(f.value), f.id).toBe(true);
+        expect(nonEmpty(f.label) && nonEmpty(f.period), f.id).toBe(true);
+        if (f.tag === '[Calc]') expect(nonEmpty(f.formula), `${f.id} needs a formula`).toBe(true);
+        if (f.tag === '[V2]') expect(d.sources.find((s) => s.id === f.source)?.tag, f.id).toBe('[V2]');
+      }
+      const rows = [d.snapshot.annual, d.snapshot.quarter, d.snapshot.balance].flatMap((t) => t.rows);
+      for (const r of rows) {
+        expect(EVIDENCE).toContain(r.tag);
+        expect(sourceIds.has(r.source), r.metric).toBe(true);
+        if (r.tag === '[Calc]') expect(nonEmpty(r.formula), `${r.metric} needs a formula`).toBe(true);
+      }
+      d.latestFilings.forEach((f) => expect(sourceIds.has(f.source)).toBe(true));
+      expect(sourceIds.has(d.simulator.baselineSource)).toBe(true);
+    }
+  });
+
+  it('puts an evidence tag on every narrative sentence that states a figure', () => {
+    for (const d of dossiers) {
+      for (const text of narrative(d)) {
+        if (/\d/.test(stripLabels(text))) expect(text, `${d.ticker}: ${text}`).toMatch(TAGGED);
       }
     }
   });
 
-  it('contains no reported figures yet (placeholders only)', () => {
-    const text = JSON.stringify(dossiers);
-    expect(text).not.toMatch(/\$\s?\d/);
-    expect(text).not.toMatch(/\d+(\.\d+)?\s?(billion|million|%)/i);
+  it('marks every scenario driver as an [Est] assumption', () => {
+    for (const d of dossiers) {
+      for (const s of Object.values(d.simulator.scenarios)) {
+        expect(s.rationale.startsWith('[Est]')).toBe(true);
+        for (const v of [s.revenueGrowthPct, s.grossMarginPct, s.opexPct, s.capexPct]) {
+          expect(Number.isFinite(v)).toBe(true);
+        }
+      }
+      expect(d.simulator.note).toContain('[Est]');
+    }
+  });
+
+  it('keeps [Calc] facts consistent with the snapshot inputs', () => {
+    const msft = dossiers.find((d) => d.ticker === 'MSFT')!;
+    const row = (name: string) => msft.snapshot.annual.rows.find((r) => r.metric === name)!.values;
+    const cfo = row('Cash from operations');
+    const capex = row('Additions to property and equipment');
+    const fcf = row('Free cash flow');
+    fcf.forEach((v, i) => expect(v).toBe((cfo[i] as number) - (capex[i] as number)));
+    const fact = allFacts(msft).find((f) => f.id === 'msft-fcf-fy26')!;
+    expect(fact.value).toBe(fcf[4]);
+  });
+
+  it('matches the simulator baseline to the snapshot', () => {
+    for (const d of dossiers) {
+      const b = d.simulator.baseline;
+      expect(b.grossProfit - b.opex).toBe(b.operatingIncome);
+      const rev = d.snapshot.annual.rows[0].values.at(-1);
+      expect(rev).toBe(b.revenue);
+    }
   });
 });
 

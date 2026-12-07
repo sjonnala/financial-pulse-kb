@@ -40,6 +40,36 @@ describe('tokens-only CSS', () => {
     expect(offenders).toEqual([]);
   });
 
+  it('has no fixed widths wider than a 360px phone, so nothing forces horizontal overflow', () => {
+    const offenders: string[] = [];
+    for (const f of cssFiles) {
+      const css = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+      for (const m of css.matchAll(/(^|[;{\s])(width|min-width|flex-basis)\s*:\s*([^;]+);/g)) {
+        const value = m[3];
+        for (const n of value.matchAll(/(\d+(?:\.\d+)?)(px|rem)\b/g)) {
+          const px = Number(n[1]) * (n[2] === 'rem' ? 16 : 1);
+          if (px > 360) offenders.push(`${relative(ROOT, f)}: ${m[2]}: ${value}`);
+        }
+      }
+      for (const m of css.matchAll(/minmax\(([^,]+),/g)) {
+        const min = m[1].trim();
+        const px = /^(\d+)px$/.exec(min);
+        if (px && Number(px[1]) > 360) offenders.push(`${relative(ROOT, f)}: minmax(${min}, ...) without min(100%, ...)`);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it('wraps every data table in a horizontal scroll container', () => {
+    const tsx = walk(SRC).filter((f) => f.endsWith('.tsx') && !f.includes('__tests__'));
+    for (const f of tsx) {
+      const src = readFileSync(f, 'utf8');
+      const tables = (src.match(/<table\b/g) ?? []).length;
+      const wrapped = (src.match(/<div className="table-scroll">\s*<table\b/g) ?? []).length;
+      expect(wrapped, relative(ROOT, f)).toBe(tables);
+    }
+  });
+
   it('defines the same color tokens for Archival Light and Obsidian Dark', () => {
     const css = readFileSync(join(SRC, 'styles', 'tokens.css'), 'utf8');
     const block = (marker: string) => {
