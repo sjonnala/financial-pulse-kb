@@ -39,6 +39,27 @@ export interface Concept {
   redFlags: string[];
   footnoteTraps: string[];
   tags: string[];
+  /** Cross-links to concept ids in the pinned mba-business-os skill tree (src/data/mba-skill-tree.json). */
+  mbaConceptIds: string[];
+}
+
+/** One concept in the pinned mba-business-os catalog. */
+export interface MbaConcept {
+  id: string;
+  pillarId: string;
+  courseCode: string;
+  title: string;
+}
+
+export interface MbaSkillTree {
+  source: string;
+  repo: string;
+  commit: string;
+  portalUrl: string;
+  hashAlgorithm: string;
+  conceptSetHash: string;
+  count: number;
+  concepts: MbaConcept[];
 }
 
 export type EvidenceTag = '[V]' | '[V2]' | '[Calc]' | '[Est]';

@@ -447,6 +447,23 @@ a {
   border-radius: var(--radius-sm);
   padding: 0 var(--space-2);
 }
+.mba-links {
+  display: grid;
+  gap: var(--space-1);
+}
+.tag--link {
+  display: inline-block;
+  color: var(--color-accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.tag--link:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+.tag__course {
+  font-weight: 600;
+}
 
 .ticker {
   font-family: var(--font-mono);

@@ -1,4 +1,5 @@
 import type { Concept, Dossier, Fact, ModuleKey, Playbook, Resource, SearchDoc } from '../types';
+import { mbaConceptById } from './data';
 
 export const MODULE_LABELS: Record<ModuleKey, string> = {
   playbooks: 'Playbooks',
@@ -56,6 +57,7 @@ export function conceptDoc(c: Concept): SearchDoc {
       c.redFlags,
       c.footnoteTraps,
       c.tags,
+      c.mbaConceptIds.map((id) => `${id} ${mbaConceptById.get(id)?.title ?? ''}`),
     ]),
   };
 }

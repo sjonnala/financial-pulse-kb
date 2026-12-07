@@ -1,0 +1,648 @@
+{
+  "_note": "Pinned copy of the mba-business-os concept catalog. Ids, pillars and courses must hash to conceptSetHash; regenerate only when the pin moves.",
+  "source": "WaveM9-KB-Skill-Tree-106.md (Google Drive) and sjonnala/mba-business-os src/data/pillar-*.json",
+  "repo": "sjonnala/mba-business-os",
+  "commit": "35b6027",
+  "portalUrl": "https://sjonnala.github.io/mba-business-os/",
+  "hashAlgorithm": "sha256 over ASCII-sorted lines id|pillarId|courseCode followed by a newline",
+  "conceptSetHash": "sha256:7009691036c5da76a356ecdfad7b53ce173c3bc73bbcb51f87543f56a7259904",
+  "count": 106,
+  "concepts": [
+    {
+      "id": "a500-01-accounting-equation",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "The Accounting Equation & Double-Entry Mental Model"
+    },
+    {
+      "id": "a500-02-accrual-revenue-recognition",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "Accrual vs. Cash Accounting & Revenue Recognition (ASC 606 & SaaS Deferred Revenue)"
+    },
+    {
+      "id": "a500-03-income-statement-gross-margin",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "Income Statement Architecture & Gross Margin (Traditional Software vs. AI Inference COGS)"
+    },
+    {
+      "id": "a500-04-balance-sheet-working-capital",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "Balance Sheet Anatomy & Working Capital (DSO, DIO, DPO & Cash Conversion Cycle)"
+    },
+    {
+      "id": "a500-05-cash-flow-fcf",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "Statement of Cash Flows & Free Cash Flow (Why Profitable Companies Go Bankrupt)"
+    },
+    {
+      "id": "a500-06-capex-depreciation",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "CapEx vs. OpEx, Depreciation & Amortization (Hyperscaler GPU Server Useful-Life Accounting)"
+    },
+    {
+      "id": "a500-07-inventory-valuation",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "Inventory Valuation (FIFO, LIFO, Write-Downs & Hardware COGS — Mikesell Robotics Lens)"
+    },
+    {
+      "id": "a500-08-receivables-allowance",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "Accounts Receivable, Credit Risk & Allowance for Doubtful Accounts"
+    },
+    {
+      "id": "a500-09-debt-leases-leverage",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "Debt, Leases (ASC 842) & Financial Leverage"
+    },
+    {
+      "id": "a500-10-equity-sbc",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "Stockholders' Equity, Retained Earnings & Stock-Based Compensation (SBC Dilution Reality Check)"
+    },
+    {
+      "id": "a500-11-earnings-quality",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "Earnings Quality & Financial Shenanigans (Channel Stuffing, Capitalizing OpEx, Non-GAAP Adjustments)"
+    },
+    {
+      "id": "a500-12-ratios-dupont",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "Financial Ratios & DuPont ROE Decomposition"
+    },
+    {
+      "id": "a500-13-ma-goodwill",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "M&A Accounting, Goodwill & Intangible Impairment"
+    },
+    {
+      "id": "a500-14-deferred-taxes",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "Deferred Taxes & Effective vs. Cash Tax Rate"
+    },
+    {
+      "id": "a500-15-read-10k-routine",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "How to Read a Tech Company 10-K in 15 Minutes (Step-by-Step Executive Routine)"
+    },
+    {
+      "id": "a500-16-forensic-distress-manipulation-scores",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "Forensic Distress and Manipulation Scores: Altman Z, Piotroski F, Beneish M and Common-Size Industry Signatures"
+    },
+    {
+      "id": "a500-17-earnings-management-incentive-kink",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 500",
+      "title": "Earnings Management, Accrual Reversals and the Zero-Threshold Kink: GAAP Discretion versus Economic Reality"
+    },
+    {
+      "id": "a501-01-cost-behavior-operating-leverage",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 501",
+      "title": "Fixed vs Variable Costs & Operating Leverage"
+    },
+    {
+      "id": "a501-02-contribution-margin-breakeven",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 501",
+      "title": "Contribution Margin & Breakeven Analysis"
+    },
+    {
+      "id": "a501-03-cvp-sales-mix",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 501",
+      "title": "CVP with Multiple Products & Sales Mix"
+    },
+    {
+      "id": "a501-04-activity-based-costing",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 501",
+      "title": "Activity-Based Costing (ABC) & Cost Drivers"
+    },
+    {
+      "id": "a501-05-relevant-costs-make-vs-buy",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 501",
+      "title": "Relevant vs Sunk Costs & Build-vs-Buy (Including AI Models)"
+    },
+    {
+      "id": "a501-06-variance-analysis",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 501",
+      "title": "Standard Costing & Variance Analysis"
+    },
+    {
+      "id": "a501-07-transfer-pricing",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 501",
+      "title": "Transfer Pricing Between Divisions"
+    },
+    {
+      "id": "a501-08-eva-residual-income",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 501",
+      "title": "ROI, Residual Income & Economic Value Added (EVA)"
+    },
+    {
+      "id": "a501-09-budgeting-forecasting",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 501",
+      "title": "Master Budgets, Rolling Forecasts & Driver-Based Planning"
+    },
+    {
+      "id": "a501-10-target-costing-pricing",
+      "pillarId": "P1",
+      "courseCode": "ACCTG 501",
+      "title": "Target Costing, Cost-Plus & Value-Based Pricing"
+    },
+    {
+      "id": "be500-01-elasticity-pricing-power",
+      "pillarId": "P3",
+      "courseCode": "B ECON 500",
+      "title": "Price Elasticity and Pricing Power"
+    },
+    {
+      "id": "be500-02-marginal-cost-diminishing-returns",
+      "pillarId": "P3",
+      "courseCode": "B ECON 500",
+      "title": "Marginal Cost and Diminishing Returns"
+    },
+    {
+      "id": "be500-03-labor-economics-mrp-ai-automation",
+      "pillarId": "P3",
+      "courseCode": "B ECON 500",
+      "title": "Labor Economics, Marginal Revenue Product and AI Automation"
+    },
+    {
+      "id": "be500-04-behavioral-economics-choice-architecture",
+      "pillarId": "P3",
+      "courseCode": "B ECON 500",
+      "title": "Behavioral Economics and Choice Architecture"
+    },
+    {
+      "id": "be501-01-gdp-business-cycle-multipliers",
+      "pillarId": "P3",
+      "courseCode": "B ECON 501",
+      "title": "GDP, the Business Cycle and Fiscal Multipliers"
+    },
+    {
+      "id": "be501-02-rates-monetary-policy-cost-of-capital",
+      "pillarId": "P3",
+      "courseCode": "B ECON 501",
+      "title": "Interest Rates, Monetary Policy and the Cost of Capital"
+    },
+    {
+      "id": "be501-03-money-creation-fractional-reserve-qe",
+      "pillarId": "P3",
+      "courseCode": "B ECON 501",
+      "title": "Money Creation, Fractional Reserve Banking, QE and Bank Runs"
+    },
+    {
+      "id": "be501-04-trade-tariffs-fx-supply-chain",
+      "pillarId": "P3",
+      "courseCode": "B ECON 501",
+      "title": "International Trade, Tariffs, FX Regimes and Global Supply-Chain Shocks"
+    },
+    {
+      "id": "be501-05-development-institutions-dpi",
+      "pillarId": "P3",
+      "courseCode": "B ECON 501",
+      "title": "Development Economics, Institutions and Emerging-Market Moats"
+    },
+    {
+      "id": "e510-01-entrepreneurial-strategy-compass",
+      "pillarId": "P4",
+      "courseCode": "ENTRE 510",
+      "title": "The Entrepreneurial Strategy Compass: Collaborate or Compete, Control or Execute"
+    },
+    {
+      "id": "e510-02-hypothesis-driven-mvp-sequencing",
+      "pillarId": "P4",
+      "courseCode": "ENTRE 510",
+      "title": "Hypothesis-Driven Entrepreneurship: MVPs, Cost versus Fidelity and Test Sequencing"
+    },
+    {
+      "id": "e510-03-nascent-markets-parallel-play",
+      "pillarId": "P4",
+      "courseCode": "ENTRE 510",
+      "title": "Nascent Markets: Parallel Play, Borrowing Business Models and the Regulatory Vacuum"
+    },
+    {
+      "id": "e510-04-first-mover-advantages-scope-endgames",
+      "pillarId": "P4",
+      "courseCode": "ENTRE 510",
+      "title": "First-Mover Advantages, Scope Choice and Start-up End Games"
+    },
+    {
+      "id": "e510-05-platform-cold-start-developer-ecosystems",
+      "pillarId": "P4",
+      "courseCode": "ENTRE 510",
+      "title": "Platform Cold Start and Developer Ecosystems: Solving Chicken-and-Egg with Atomic Networks, Subsidies and Official APIs"
+    },
+    {
+      "id": "e532-01-pitch-narrative-four-beliefs",
+      "pillarId": "P4",
+      "courseCode": "ENTRE 532",
+      "title": "The Pitch: Team, Product, Market, Model, Timing and the Four Beliefs Behind a Yes"
+    },
+    {
+      "id": "e532-02-seed-memo-terms-that-matter",
+      "pillarId": "P4",
+      "courseCode": "ENTRE 532",
+      "title": "The Seed Investment Memo and the Terms That Matter"
+    },
+    {
+      "id": "e532-03-mikesell-deep-tech-risk-retirement",
+      "pillarId": "P4",
+      "courseCode": "ENTRE 532",
+      "title": "The Mikesell Playbook: Insider Pairing, Staged Risk Retirement and ROI Pricing in Deep Tech"
+    },
+    {
+      "id": "e532-04-saas-financial-model-assumptions",
+      "pillarId": "P4",
+      "courseCode": "ENTRE 532",
+      "title": "The Start-up Financial Model: Driver-Based Assumptions, ARR and the Cash Trough"
+    },
+    {
+      "id": "e542-11-venture-term-sheets",
+      "pillarId": "P2",
+      "courseCode": "ENTRE 542",
+      "title": "Venture Term Sheets: Option Pool Shuffle, Preferences & Anti-Dilution"
+    },
+    {
+      "id": "e542-14-vc-power-law-dpi-tvpi",
+      "pillarId": "P2",
+      "courseCode": "ENTRE 542",
+      "title": "VC Fund Math: Power Law, DPI, TVPI & IRR"
+    },
+    {
+      "id": "e557-09-startup-valuation-vc-method",
+      "pillarId": "P2",
+      "courseCode": "ENTRE 557",
+      "title": "Startup Valuation: VC Method, Pre-Money and Post-Money"
+    },
+    {
+      "id": "e557-10-safe-caps-discounts",
+      "pillarId": "P2",
+      "courseCode": "ENTRE 557",
+      "title": "SAFEs, Convertible Notes, Caps & Discounts"
+    },
+    {
+      "id": "e557-12-unit-economics-ltv-cac",
+      "pillarId": "P2",
+      "courseCode": "ENTRE 557",
+      "title": "Unit Economics: LTV, CAC, Payback & the Rule of 40"
+    },
+    {
+      "id": "e557-13-runway-bridge",
+      "pillarId": "P2",
+      "courseCode": "ENTRE 557",
+      "title": "Runway, Burn Multiple & Bridge Financing"
+    },
+    {
+      "id": "e579-01-customer-discovery-interviews",
+      "pillarId": "P4",
+      "courseCode": "ENTRE 579",
+      "title": "Customer Discovery Interviews: Validate the Problem, Not Your Product"
+    },
+    {
+      "id": "e579-02-value-proposition-ecosystem-map",
+      "pillarId": "P4",
+      "courseCode": "ENTRE 579",
+      "title": "Value Proposition, Lean Canvas and the Ecosystem Map of Users, Buyers and Payers"
+    },
+    {
+      "id": "e579-03-founder-leverage-specific-knowledge",
+      "pillarId": "P4",
+      "courseCode": "ENTRE 579",
+      "title": "Founder Leverage: Specific Knowledge, Equity, Accountability and Rich versus King"
+    },
+    {
+      "id": "f502-01-tvm-npv-irr",
+      "pillarId": "P2",
+      "courseCode": "FIN 502",
+      "title": "Time Value of Money, NPV vs IRR"
+    },
+    {
+      "id": "f502-02-fcff-dcf",
+      "pillarId": "P2",
+      "courseCode": "FIN 502",
+      "title": "Free Cash Flow to the Firm & the DCF Model"
+    },
+    {
+      "id": "f502-03-wacc-capm-beta",
+      "pillarId": "P2",
+      "courseCode": "FIN 502",
+      "title": "Cost of Capital: WACC, CAPM & Beta"
+    },
+    {
+      "id": "f502-04-terminal-value-multiples",
+      "pillarId": "P2",
+      "courseCode": "FIN 502",
+      "title": "Terminal Value, Exit Multiples & the WACC > g Guard"
+    },
+    {
+      "id": "f502-05-capital-structure",
+      "pillarId": "P2",
+      "courseCode": "FIN 502",
+      "title": "Capital Structure: M&M, Tax Shields & Distress"
+    },
+    {
+      "id": "f502-06-capital-allocation-buybacks",
+      "pillarId": "P2",
+      "courseCode": "FIN 502",
+      "title": "Capital Allocation: Reinvest, Acquire, Pay Down, Dividend or Buy Back"
+    },
+    {
+      "id": "f502-07-roic-vs-wacc",
+      "pillarId": "P2",
+      "courseCode": "FIN 502",
+      "title": "ROIC vs WACC: When Growth Creates (or Destroys) Value"
+    },
+    {
+      "id": "f502-08-real-options-stage-gate",
+      "pillarId": "P2",
+      "courseCode": "FIN 502",
+      "title": "Real Options & Stage-Gate Investing"
+    },
+    {
+      "id": "f502-15-trading-comps-valuation-multiples",
+      "pillarId": "P2",
+      "courseCode": "FIN 502",
+      "title": "Trading Comps and Valuation Multiples Calibration"
+    },
+    {
+      "id": "f502-16-capital-markets-emh-bond-duration",
+      "pillarId": "P2",
+      "courseCode": "FIN 502",
+      "title": "Capital Markets Mechanics: EMH, Bond Duration and Sovereign Debt"
+    },
+    {
+      "id": "is500-01-sql-data-quality-decisions",
+      "pillarId": "P3",
+      "courseCode": "I S 500",
+      "title": "Data Management, SQL and Data Quality"
+    },
+    {
+      "id": "m500-01-first-time-manager-motivation",
+      "pillarId": "P5",
+      "courseCode": "MGMT 500",
+      "title": "From Star Individual Contributor to Manager: Motivation, Expectancy Theory and the Folly of Rewarding A While Hoping for B"
+    },
+    {
+      "id": "m500-02-team-design-psych-safety-groupthink",
+      "pillarId": "P5",
+      "courseCode": "MGMT 500",
+      "title": "Designing Teams That Work: Size, Composition, Psychological Safety and Avoiding Groupthink"
+    },
+    {
+      "id": "m500-03-culture-schein-leading-change",
+      "pillarId": "P5",
+      "courseCode": "MGMT 500",
+      "title": "Organizational Culture and Leading Change: Schein's Three Layers and the Levers Leaders Actually Control"
+    },
+    {
+      "id": "m500-04-eq-servant-leadership-network-capital",
+      "pillarId": "P5",
+      "courseCode": "MGMT 500",
+      "title": "Touchy-Feely EQ, Servant Leadership and Network Capital"
+    },
+    {
+      "id": "m502-01-strategy-vs-operational-effectiveness",
+      "pillarId": "P3",
+      "courseCode": "MGMT 502",
+      "title": "Strategy versus Operational Effectiveness"
+    },
+    {
+      "id": "m502-02-five-forces-industry-structure",
+      "pillarId": "P3",
+      "courseCode": "MGMT 502",
+      "title": "Five Forces and Industry Structure"
+    },
+    {
+      "id": "m502-03-competitive-advantage-wtp-cost-vrio",
+      "pillarId": "P3",
+      "courseCode": "MGMT 502",
+      "title": "Competitive Advantage: Willingness to Pay, Cost and VRIO"
+    },
+    {
+      "id": "m502-04-competitive-dynamics-game-theory",
+      "pillarId": "P3",
+      "courseCode": "MGMT 502",
+      "title": "Competitive Dynamics and Game Theory"
+    },
+    {
+      "id": "m502-05-corporate-scope-integration-alliances",
+      "pillarId": "P3",
+      "courseCode": "MGMT 502",
+      "title": "Corporate Scope: Vertical Integration, M&A and Alliances"
+    },
+    {
+      "id": "m502-06-helmer-7-powers",
+      "pillarId": "P3",
+      "courseCode": "MGMT 502",
+      "title": "Hamilton Helmer's 7 Powers"
+    },
+    {
+      "id": "m502-07-disruption-platforms-network-effects",
+      "pillarId": "P3",
+      "courseCode": "MGMT 502",
+      "title": "Disruption, Platforms and Network Effects"
+    },
+    {
+      "id": "m502-08-corporate-venturing-resource-allocation",
+      "pillarId": "P3",
+      "courseCode": "MGMT 502",
+      "title": "Corporate Venturing and the Resource Allocation Process: How Big Companies Fund, Starve and Kill Internal Bets"
+    },
+    {
+      "id": "m504-01-crisis-response-stakeholder-trust",
+      "pillarId": "P5",
+      "courseCode": "MGMT 504",
+      "title": "Crisis Leadership and Stakeholder Trust: Why Tylenol Became the Benchmark and Wells Fargo the Warning"
+    },
+    {
+      "id": "m504-02-incentives-ethical-breakdowns",
+      "pillarId": "P5",
+      "courseCode": "MGMT 504",
+      "title": "How Incentives Cause Ethical Breakdowns: Goals Gone Wild, Wells Fargo and Designing Targets People Will Not Game"
+    },
+    {
+      "id": "m504-03-psychology-ethical-decisions-ai-bias",
+      "pillarId": "P5",
+      "courseCode": "MGMT 504",
+      "title": "The Psychology of Ethical Decisions: Bounded Ethicality, Blind Spots and Bias in AI Systems"
+    },
+    {
+      "id": "m510-01-executive-communication-bottom-line-up-front",
+      "pillarId": "P5",
+      "courseCode": "MGMT 510 / B CMU 501",
+      "title": "Executive Communication: Bottom Line Up Front and Telling a Board Bad News"
+    },
+    {
+      "id": "m510-02-feedback-difficult-conversations",
+      "pillarId": "P5",
+      "courseCode": "MGMT 510 / B CMU 501",
+      "title": "Feedback and Difficult Conversations: Situation, Behavior, Impact and Performance Reviews That Change Behavior"
+    },
+    {
+      "id": "m510-03-managing-up-executive-sponsorship",
+      "pillarId": "P5",
+      "courseCode": "MGMT 510 / B CMU 501",
+      "title": "Managing Up and Executive Sponsorship: Earning and Spending Political Capital Through Reorgs"
+    },
+    {
+      "id": "m550-01-fiduciary-duties-board-composition",
+      "pillarId": "P5",
+      "courseCode": "MGMT 550",
+      "title": "Fiduciary Duties and Board Composition: Care, Loyalty, Independence and Why Theranos Had the Wrong Board"
+    },
+    {
+      "id": "m550-02-dual-class-control-related-party",
+      "pillarId": "P5",
+      "courseCode": "MGMT 550",
+      "title": "Founder Control, Dual-Class Shares and Related-Party Transactions: Lessons from the WeWork IPO"
+    },
+    {
+      "id": "m550-03-ceo-pay-say-on-pay-clawbacks",
+      "pillarId": "P5",
+      "courseCode": "MGMT 550",
+      "title": "CEO Pay Design: Base, Bonus, Long-Term Incentives, Say on Pay and Clawbacks"
+    },
+    {
+      "id": "m550-04-ceo-succession-activism",
+      "pillarId": "P5",
+      "courseCode": "MGMT 550",
+      "title": "CEO Succession and Activist Investors: Disney's Return of a Former CEO and the Proxy Fight That Followed"
+    },
+    {
+      "id": "mk501-01-three-cs-stp-positioning",
+      "pillarId": "P5",
+      "courseCode": "MKTG 501",
+      "title": "The 3 Cs, Segmentation, Targeting and Positioning: Which Customers, What Offer, How to Win"
+    },
+    {
+      "id": "mk501-02-customer-lifetime-value-breakeven",
+      "pillarId": "P5",
+      "courseCode": "MKTG 501",
+      "title": "Marketing Math: Breakeven Volume, Customer Lifetime Value and What a Customer Is Worth"
+    },
+    {
+      "id": "mk501-03-brand-equity-iconic-brands",
+      "pillarId": "P5",
+      "courseCode": "MKTG 501",
+      "title": "Brand Equity: Why Customers Pay More for a Name and How Brands Are Built or Rejuvenated"
+    },
+    {
+      "id": "mk501-04-value-based-pricing-price-communication",
+      "pillarId": "P5",
+      "courseCode": "MKTG 501",
+      "title": "Value-Based Pricing and Price Communication: Capturing Value Without Breaking Trust"
+    },
+    {
+      "id": "mk501-05-blue-ocean-brand-archetypes-channel-icp",
+      "pillarId": "P5",
+      "courseCode": "MKTG 501",
+      "title": "Blue Ocean Strategy, Four Brand Moat Archetypes and Channel-ICP Fit"
+    },
+    {
+      "id": "mk554-01-pm-role-discovery-outcomes",
+      "pillarId": "P4",
+      "courseCode": "MKTG 554",
+      "title": "The Product Manager's Job: What and Why, Discovery versus Delivery and Outcomes over Outputs"
+    },
+    {
+      "id": "mk554-02-pmf-needs-kano-jtbd",
+      "pillarId": "P4",
+      "courseCode": "MKTG 554",
+      "title": "Product-Market Fit: Underserved Needs, Kano, Jobs to Be Done and the 40% Test"
+    },
+    {
+      "id": "mk554-03-experiment-design-evidence-ladder",
+      "pillarId": "P4",
+      "courseCode": "MKTG 554",
+      "title": "Experiment Design: Pretotypes, the Evidence Ladder, Success Lines and Kill Switches"
+    },
+    {
+      "id": "mk554-04-pricing-wtp-packaging",
+      "pillarId": "P4",
+      "courseCode": "MKTG 554",
+      "title": "Pricing Strategy: Willingness to Pay, Good-Better-Best and Value over Cost-Plus"
+    },
+    {
+      "id": "mk554-05-ai-product-unit-economics-payback",
+      "pillarId": "P4",
+      "courseCode": "MKTG 554",
+      "title": "AI Product Unit Economics: Inference Cost Curves, LTV/CAC, CAC Payback and Customer Payback"
+    },
+    {
+      "id": "mk554-06-product-portfolio-kill-criteria",
+      "pillarId": "P4",
+      "courseCode": "MKTG 554",
+      "title": "Product Portfolio Management and Kill Criteria: Stage-Gates Across Many Products and When to Sunset"
+    },
+    {
+      "id": "mk600-01-community-led-brand-after-acquisition",
+      "pillarId": "P5",
+      "courseCode": "MKTG 600",
+      "title": "Community-Led Growth and Brand Stewardship After an Acquisition: The Mojang and Minecraft Lens"
+    },
+    {
+      "id": "op502-01-process-flow-bottleneck",
+      "pillarId": "P3",
+      "courseCode": "OPMGT 502",
+      "title": "Process Flow, Capacity and the Bottleneck"
+    },
+    {
+      "id": "op502-02-littles-law-lead-time-cycle-time",
+      "pillarId": "P3",
+      "courseCode": "OPMGT 502",
+      "title": "Little's Law, Lead Time and Cycle Time"
+    },
+    {
+      "id": "op502-03-variability-queueing-pooling",
+      "pillarId": "P3",
+      "courseCode": "OPMGT 502",
+      "title": "Variability, Queueing and Pooling"
+    },
+    {
+      "id": "op502-04-theory-of-constraints-the-goal",
+      "pillarId": "P3",
+      "courseCode": "OPMGT 502",
+      "title": "Theory of Constraints (The Goal)"
+    },
+    {
+      "id": "qm500-01-hypothesis-testing-regression",
+      "pillarId": "P3",
+      "courseCode": "QMETH 500",
+      "title": "Hypothesis Testing and Regression"
+    },
+    {
+      "id": "qm501-01-linear-integer-programming",
+      "pillarId": "P3",
+      "courseCode": "QMETH 501",
+      "title": "Linear and Integer Programming for Decisions"
+    },
+    {
+      "id": "qm501-02-decision-quality-vs-outcome",
+      "pillarId": "P3",
+      "courseCode": "QMETH 501",
+      "title": "Decision Quality versus Outcome: Resulting, Pre-Mortems and Judging Decisions by What Was Knowable"
+    }
+  ]
+}
